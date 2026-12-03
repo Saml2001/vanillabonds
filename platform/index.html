@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<base href="../../">
+<base href="../">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -284,8 +284,8 @@ dd[data-tip], .lead b[data-tip] { text-decoration: underline dotted var(--line2)
 <div id="pop" role="tooltip" hidden></div>
 
 <script src="dossier-data/deals.js"></script>
-<script src="sfs/platform/data/extra.js"></script>
-<script src="sfs/platform/data/summary.js"></script>
+<script src="platform/data/extra.js"></script>
+<script src="platform/data/summary.js"></script>
 <script src="market-data/comparables.js"></script>
 <script>
 (function () {
@@ -749,7 +749,7 @@ dd[data-tip], .lead b[data-tip] { text-decoration: underline dotted var(--line2)
     var docs = '<section class="panel"><div class="tw"><table class="fin"><thead><tr><th>Document</th><th class="l" style="padding-left:20px">Period</th><th>Dated</th><th>Pages</th><th>Status</th></tr></thead><tbody>' + (k.dr || []).filter(function (x) { return x.kind !== 'web page'; }).map(function (x) { return '<tr><td>' + esc(x.id) + ' · ' + esc(cap1(x.kind)) + '</td><td class="tx">' + esc(cut(x.period || '–', 44)) + '</td><td>' + dstr(x.date) + '</td><td>' + (x.pages || '–') + '</td><td>' + (/annual|interim/.test(x.kind || '') ? (x.audited ? 'audited' : 'unaudited') : 'contract document') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
     var body = first + secs.slice(1).map(function (x) { return '<h2 class="rs">' + x[0] + '</h2>' + x[1]; }).join('') + '<h2 class="rs">Documents on file</h2>' + docs;
     FIN.g = keep; CMP.layer = lay; REP = false;
-    return '<div class="rpbar"><button type="button" class="btn2" data-deal="' + esc(d.id) + '">← Back to the deal</button><span class="sp"></span><a class="btn2" href="sfs/platform/reports/' + esc(d.id) + '-report.pdf" target="_blank" rel="noopener">Open the PDF</a><button type="button" class="act" style="width:auto;padding:8px 16px" data-print>Print or save as PDF</button></div>' +
+    return '<div class="rpbar"><button type="button" class="btn2" data-deal="' + esc(d.id) + '">← Back to the deal</button><span class="sp"></span><a class="btn2" href="platform/reports/' + esc(d.id) + '-report.pdf" target="_blank" rel="noopener">Open the PDF</a><button type="button" class="act" style="width:auto;padding:8px 16px" data-print>Print or save as PDF</button></div>' +
       '<div class="rep"><table class="rpt"><thead><tr><td>' + head + '</td></tr></thead><tbody><tr><td>' + body + '</td></tr></tbody><tfoot><tr><td><div class="rpf">VanillaBonds · facts from the documents on file, each traceable to its page · no rating, score or forecast · not an offer, solicitation or investment advice</div></td></tr></tfoot></table></div>';
   }
   var FRL = { revenue: 'Revenue', ebitda: 'EBITDA', netIncome: 'Net income', cash: 'Cash', debt: 'Total financial debt', ocf: 'Operating cash flow', capex: 'Capex', interest: 'Interest expense' };
@@ -782,7 +782,7 @@ dd[data-tip], .lead b[data-tip] { text-decoration: underline dotted var(--line2)
   //            marks and events per ISIN (market_marks.js), the ECB's rates and quoted expectations (market_rates.js) and the Frankfurt price history (history.js)
   var MKL = '', HSL = '', MK = { tab: 'overview', isin: null, g: 'all', st: 'all', range: 'max' }, CAL = null;
   function loadJs(list, done) { var i = 0; (function next() { if (i >= list.length) return done(true); var el = document.createElement('script'); el.src = list[i++]; el.onload = next; el.onerror = function () { done(false); }; document.head.appendChild(el); })(); }
-  function needMarket() { if (MKL) return MKL === 'ok'; MKL = 'loading'; loadJs(['sfs/platform/market-src/market_data.js', 'sfs/platform/market-src/market_marks.js', 'sfs/platform/market-src/market_rates.js'], function (ok) { MKL = ok && window.BONDS && window.RATES ? 'ok' : 'failed'; if (MKL === 'ok') ESTR = RATES.estr.value; draw(); }); return false; }
+  function needMarket() { if (MKL) return MKL === 'ok'; MKL = 'loading'; loadJs(['platform/market-src/market_data.js', 'platform/market-src/market_marks.js', 'platform/market-src/market_rates.js'], function (ok) { MKL = ok && window.BONDS && window.RATES ? 'ok' : 'failed'; if (MKL === 'ok') ESTR = RATES.estr.value; draw(); }); return false; }
   function mDate(x) { var q = String(x).slice(0, 10).split('-').map(Number); return new Date(q[0], (q[1] || 1) - 1, q[2] || 15); }   // the dataset gives some dates by month: those sit on the 15th
   function mon(x) { return mDate(x).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }); }
   function bSpread(b) { return b.t === 'FRN' ? b.cp : Math.round(b.cp * 100 - ESTR * 100); }
