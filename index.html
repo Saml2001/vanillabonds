@@ -895,14 +895,17 @@ body.pf-on #site{display:none!important}
 /* ---------- 6 team ---------- */
 .s-team{display:grid;gap:40px 24px;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:68rem;margin-inline:auto}
 .s-person{display:grid;gap:4px;align-content:start;justify-items:center;text-align:center}
-.s-person img{width:176px;height:176px;border-radius:50%;object-fit:cover;background:var(--s-tile);margin-bottom:14px}
+/* team photos as in discussion paper v18 (7 Dec 2026): the cut-outs of 07_brand/photos on a circle in the cream of the paper's boxes; Finn's sits lower in its circle, Sam's is the cropped copy team_sam_cutout_crop_dec2026.png */
+.s-person img{box-sizing:border-box;width:176px;height:176px;border-radius:50%;object-fit:cover;background:#F7F5F0;margin-bottom:14px}
+.s-person img[src*="team-finn"]{padding-top:18px;object-position:center top}
+.s-person img[src*="team-sam"]{padding-top:3px}
 .s-person b{font:600 1.125rem/1.3 var(--s-font);color:var(--s-ink)}
 .s-person p{margin:0;font-size:.9375rem;line-height:1.5;color:var(--s-muted)}
 .s-person div{display:grid;gap:2px;align-content:start;justify-items:center}
 @media (min-width:1080px) and (max-width:1199px){.s-person p{font-size:.875rem}}
 .s-person small{margin-top:14px;font:600 .875rem/1.3 var(--s-font);color:var(--s-ink)}
 @supports (grid-template-rows:subgrid){@media (min-width:1080px){.s-team{row-gap:0}.s-person{grid-row:span 7;grid-template-rows:subgrid;row-gap:4px}}}
-@media (max-width:1079px){.s-team{grid-template-columns:minmax(0,1fr)}.s-person img{width:152px;height:152px}}
+@media (max-width:1079px){.s-team{grid-template-columns:minmax(0,1fr)}.s-person img{width:152px;height:152px}.s-person img[src*="team-finn"]{padding-top:15px}}
 /* ---------- what we do: three steps, each a screen of its own: words on one side, an illustrative screen on the other ---------- */
 .site .s-slide{display:grid;align-items:center;min-height:calc(100vh - 73px);min-height:calc(100svh - 73px);padding-block:clamp(48px,7vw,96px);scroll-margin-top:73px}
 .s-slide-in{display:grid;gap:36px clamp(40px,7vw,104px);align-items:center;width:100%}
@@ -1073,8 +1076,8 @@ body.pf-on #site{display:none!important}
 <!-- 1b THE GAP: a light band between the film and the flag (Sam, 1 Dec 2026: the film ran straight into the blue). It carries the discussion paper's opening sentence, which follows on from the headline above -->
 <section class="s-sec s-sec--card s-bridge" id="gap">
   <div class="s-wrap s-two">
-    <h2>Today the market does not connect them.</h2>
-    <p class="s-lede">Companies miss business opportunities for lack of timely financing, and investors miss out on returns.</p>
+    <h2>Today the market does not connect them well.</h2>
+    <p class="s-lede">Companies miss business opportunities because financing is not available in time, and investors miss out on returns.</p>
   </div>
 </section>
 
@@ -1091,8 +1094,8 @@ body.pf-on #site{display:none!important}
       <div class="s-eu-item s-eu-item--eib">
         <p class="s-kicker">Our perspective</p>
         <p class="s-eu-lab">European Investment Bank</p>
-        <h2>Up to €116&nbsp;billion a year, never applied for.</h2>
-        <p>Loans that creditworthy EU companies with 250 or more employees need, and do not ask their bank for.</p>      </div>
+        <h2>Up to €116&nbsp;billion per year, not requested.</h2>
+        <p>Loans that creditworthy EU companies with 250 or more employees needed but did not request.</p>      </div>
       <div class="s-eu-item s-eu-item--draghi">
         <p class="s-eu-lab">Mario Draghi, former President of the ECB</p>
         <h2>Europe saves more than the US, yet too little reaches its companies.</h2>      </div>
@@ -1110,7 +1113,7 @@ body.pf-on #site{display:none!important}
       <p class="s-slide-num">Step 1 of 3</p>
       <h2>Analysis</h2>
       <p class="s-slide-lede">One fact file per company.</p>
-      <p>AI drafts it from the company's own documents. People check every fact against its source, so every investor reads the same checked file.</p>
+      <p>AI prepares the draft from the company's documents. Our analysts check every fact against its source, so every investor reads the same verified fact file.</p>
     </div>
     <!-- the platform on a desktop screen drawn in CSS (Sam, 1 Dec 2026: "an iMac with the platform"); the screenshot is platform v2.1 with the source page open, from screens/ -->
     <div class="s-art s-art--screen">
@@ -1128,8 +1131,8 @@ body.pf-on #site{display:none!important}
     <div class="s-slide-text">
       <p class="s-slide-num">Step 2 of 3</p>
       <h2>Connection</h2>
-      <p class="s-slide-lede">Matched on criteria, in any country.</p>
-      <p>Each fund states its criteria, and a company is shown to every investor it fits. A fund agrees the terms with the company and takes a substantial part. Co-investors join on the same terms, in pieces of €100,000.</p>
+      <p class="s-slide-lede">Connected on criteria, in any country.</p>
+      <p>Each fund defines its investment criteria, and a company is shown to every investor whose criteria it meets. A fund agrees the terms with the company and takes a substantial part of the issue. Co-investors join on the same terms with a smaller ticket, in denominations of €100,000.</p>
     </div>
     <div class="s-art">
 <!-- GLOBE -->
@@ -1157,7 +1160,7 @@ body.pf-on #site{display:none!important}
       <p class="s-slide-num">Step 3 of 3</p>
       <h2>Issuance</h2>
       <p class="s-slide-lede">One standard bond.</p>
-      <p>Nordic documentation and one trustee for all investors, designed to close in about ten weeks. Money goes directly from investor to company.</p>
+      <p>Nordic documentation and one trustee for all investors, designed to close in about ten weeks. The proceeds go directly to the company.</p>
       <a class="s-link" href="#process">The process in detail</a>
     </div>
     <div class="s-art"><svg viewBox="0 0 600 600" role="img" aria-label="Five investors on the left. Lines of light run from each of them into one bond in the middle, and from the bond to the company on the right."><g style="--d:0.0s"><path class="lt-way" d="M101 120C170 120 170 300 236 300"/><path class="lt-light" pathLength="1" d="M101 120C170 120 170 300 236 300"/></g><g style="--d:0.45s"><path class="lt-way" d="M93 222C170 222 170 300 236 300"/><path class="lt-light" pathLength="1" d="M93 222C170 222 170 300 236 300"/></g><g style="--d:0.9s"><path class="lt-way" d="M93 300C170 300 170 300 236 300"/><path class="lt-light" pathLength="1" d="M93 300C170 300 170 300 236 300"/></g><g style="--d:1.35s"><path class="lt-way" d="M93 378C170 378 170 300 236 300"/><path class="lt-light" pathLength="1" d="M93 378C170 378 170 300 236 300"/></g><g style="--d:1.8s"><path class="lt-way" d="M93 456C170 456 170 300 236 300"/><path class="lt-light" pathLength="1" d="M93 456C170 456 170 300 236 300"/></g><g style="--d:2.2s"><path class="lt-way" d="M364 300H484"/><path class="lt-light" pathLength="1" d="M364 300H484"/><rect class="lt-ring lt-ring--box" x="484" y="268" width="64" height="64" rx="8"/></g><circle cx="84" cy="120" r="17" fill="#16304D" stroke="#E3C25A" stroke-width="2"/><circle cx="84" cy="222" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="84" cy="300" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="84" cy="378" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="84" cy="456" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text x="84" y="520" text-anchor="middle">Investors</text><rect x="236" y="212" width="128" height="176" rx="6" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text class="lt-h" x="252" y="246">Bond</text><rect x="252" y="264" width="96" height="6" rx="3" fill="#4A617C"/><rect x="252" y="280" width="80" height="6" rx="3" fill="#4A617C"/><rect x="252" y="296" width="96" height="6" rx="3" fill="#4A617C"/><rect x="252" y="312" width="64" height="6" rx="3" fill="#4A617C"/><circle cx="334" cy="352" r="14" fill="none" stroke="#E3C25A" stroke-width="1.5"/><circle cx="334" cy="352" r="7" fill="#E3C25A"/><text x="300" y="420" text-anchor="middle">One bond, one trustee</text><rect x="484" y="268" width="64" height="64" rx="8" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><rect x="500" y="284" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="500" y="296" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="500" y="308" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="512" y="284" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="512" y="296" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="512" y="308" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="524" y="284" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="524" y="296" width="6" height="6" rx="1" fill="#B9C9DB"/><rect x="524" y="308" width="6" height="6" rx="1" fill="#B9C9DB"/><text x="516" y="362" text-anchor="middle">Company</text></svg></div>
@@ -1206,7 +1209,7 @@ body.pf-on #site{display:none!important}
           <tr><td></td><th scope="col">Within days</th><th scope="col">Weeks 1–4</th><th scope="col">Weeks 5–6</th><th scope="col">Weeks 7–10</th><th scope="col">Closing</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Company</th><td class="on" data-when="Within days">Applies</td><td class="on" data-when="Weeks 1–4">Delivers its documents</td><td class="on" data-when="Weeks 5–6">Agrees the terms</td><td></td><td class="on" data-when="Closing">Signs</td></tr>
+          <tr><th scope="row">Company</th><td class="on" data-when="Within days">Applies</td><td class="on" data-when="Weeks 1–4">Provides its documents</td><td class="on" data-when="Weeks 5–6">Agrees the terms</td><td></td><td class="on" data-when="Closing">Signs</td></tr>
           <tr><th scope="row">Fund</th><td class="on" data-when="Within days">Criteria</td><td></td><td class="on" data-when="Weeks 5–6">Sets the terms</td><td></td><td class="on" data-when="Closing">Holds the bond</td></tr>
           <tr><th scope="row">Co-investor</th><td></td><td></td><td></td><td class="on" data-when="Weeks 7–10">Joins on the same terms</td><td class="on" data-when="Closing">Holds the bond</td></tr>
         </tbody>
@@ -1216,17 +1219,17 @@ body.pf-on #site{display:none!important}
     <div class="s-tl-box">
       <p class="s-kicker">Step by step</p>
       <ol class="s-steps">
-        <li><p class="s-step-n">Step 1 · Within days</p><h3>Intake on criteria.</h3><p>The company applies, itself or through its adviser or bank. It is admitted only if it fits the criteria of at least one fund.</p></li>
-        <li><p class="s-step-n">Step 2 · Weeks 1 to 4</p><h3>One fact file per company.</h3><p>The company delivers its documents and confirms the facts.</p></li>
-        <li><p class="s-step-n">Step 3 · Weeks 5 to 6</p><h3>A fund sets the terms.</h3><p>A fund that fits reads the file first and answers with a firm yes or no. On a yes, it agrees the terms with the company.</p></li>
-        <li><p class="s-step-n">Step 4 · Weeks 7 to 10</p><h3>Co-investors join.</h3><p>They place their orders on the fund&rsquo;s terms. The bond is issued only once it is fully covered.</p></li>
-        <li><p class="s-step-n">Step 5 · At closing</p><h3>One standard bond.</h3><p>The company signs and pays one fee. The money goes directly from the investors to the company.</p></li>
-        <li><p class="s-step-n">Step 6 · Until repayment</p><h3>One trustee for all holders.</h3><p>The company reports each quarter and repays at the end of the term. Investors receive the interest.</p></li>
+        <li><p class="s-step-n">Step 1 · Within days</p><h3>Selection on criteria.</h3><p>The company applies directly, or through its adviser or its bank. It is admitted only if it meets the criteria of at least one fund.</p></li>
+        <li><p class="s-step-n">Step 2 · Weeks 1 to 4</p><h3>One fact file per company.</h3><p>The company provides its documents, and its CFO confirms the company&rsquo;s facts.</p></li>
+        <li><p class="s-step-n">Step 3 · Weeks 5 to 6</p><h3>A fund agrees the terms.</h3><p>A fund whose criteria the company meets receives the file first, does its own credit analysis and responds within ten working days. It then agrees the terms with the company.</p></li>
+        <li><p class="s-step-n">Step 4 · Weeks 7 to 10</p><h3>Co-investors join.</h3><p>They place their orders on the fund&rsquo;s terms. The bond is issued when the full amount is committed.</p></li>
+        <li><p class="s-step-n">Step 5 · At closing</p><h3>One standard bond.</h3><p>The company signs and pays the fee once. Settlement is delivery versus payment, and the proceeds go directly to the company.</p></li>
+        <li><p class="s-step-n">Step 6 · Until repayment</p><h3>One trustee for all investors.</h3><p>The company reports every quarter, pays interest and repays the principal at maturity.</p></li>
       </ol>
     </div>
     <div class="s-proc-foot">
-      <p class="s-note">VanillaBonds has not issued a bond yet. The ten weeks and the fee are targets.</p>
-      <p class="s-proc-links"><a class="s-link" href="#product">What each side gets</a><a class="s-link" href="platform/" target="_blank" rel="noopener">View the platform demo</a></p>
+      <p class="s-note">VanillaBonds is validating its concept; no bonds have yet been issued. Timelines and fees are indicative.</p>
+      <p class="s-proc-links"><a class="s-link" href="#product">Advantages for each side</a><a class="s-link" href="platform/" target="_blank" rel="noopener">View the platform demo</a></p>
     </div>
   </div>
 </section>
@@ -1252,12 +1255,12 @@ body.pf-on #site{display:none!important}
     <div class="s-two">
       <div class="s-headrow">
         <p class="s-kicker">1 · Analysis</p>
-        <h2>The analysis, done once.</h2>
+        <h2>Shared due diligence.</h2>
       </div>
-      <p class="s-lede">The investor&rsquo;s team no longer builds the analysis. It reviews a checked one, and spends its hours on judgement and terms instead of on collecting facts.</p>
+      <p class="s-lede">The investor&rsquo;s team starts from a structured, source-checked information base and can focus on its own credit analysis, the credit decision and the terms. The work is done once.</p>
     </div>
     <figure class="s-shot s-shot--lead">
-      <figcaption><b>Traceability</b><p>Each entry carries its source document, the page and the sentence it was taken from. One click opens the page with that sentence marked.</p></figcaption>
+      <figcaption><b>Traceability</b><p>Each entry shows its source document, the page and the sentence it comes from. One click opens the page with this sentence highlighted.</p></figcaption>
       <div class="s-laptop">
         <div class="s-laptop-lid"><img src="assets/img/screens/platform_v21_source_viewer_dec2026.webp" alt="The platform with a figure opened: the earnings table on the left, and on the right the page of the company&rsquo;s annual report with the sentence behind the figure marked" width="2400" height="1500" loading="lazy"></div>
         <div class="s-laptop-base" aria-hidden="true"></div>
@@ -1265,11 +1268,11 @@ body.pf-on #site{display:none!important}
     </figure>
     <div class="s-shots">
       <figure class="s-shot">
-        <figcaption><b>Content</b><p>From the documents the company delivers, we extract what an investor needs, in the same order for every company: what it sells and to whom, its figures, its debt, its risks and its plan.</p></figcaption>
+        <figcaption><b>Content</b><p>From the documents that the company provides, we extract the information an investor needs and present it in the same order for every company: products and customers, financials, debt, risks and business plan.</p></figcaption>
         <img src="assets/img/screens/platform_v21_financials_dec2026.webp" alt="The Financials tab of the platform: revenue, EBITDA and margin over five periods, each with its change and a small trend chart" width="1600" height="841" loading="lazy">
       </figure>
       <figure class="s-shot">
-        <figcaption><b>Independent checks</b><p>For the people who run the company we look up their history in public sources. We also set what management budgeted in earlier years against what it delivered.</p></figcaption>
+        <figcaption><b>Independent checks</b><p>For the company&rsquo;s management, we research the track record in public sources. We also compare management&rsquo;s budgets of previous years with the actual results.</p></figcaption>
         <img src="assets/img/screens/platform_v21_management_dec2026.webp" alt="The Management tab of the platform: the managing partners, the finance director and the advisory board, with one person's earlier roles opened" width="1600" height="841" loading="lazy">
       </figure>
       <figure class="s-shot">
@@ -1277,7 +1280,7 @@ body.pf-on #site{display:none!important}
         <img src="assets/img/screens/platform_v21_fact_proof_dec2026.webp" alt="The Fact proof tab of the platform: the number of facts on file, how many a named reviewer approved and how many are pending, and a table of facts with source page and status" width="1600" height="841" loading="lazy">
       </figure>
       <figure class="s-shot">
-        <figcaption><b>No score, no forecast</b><p>The file holds facts, quotes and calculations, with the formula beside the number. It gives no score, no rating and no view on the price. The judgement stays with the investor.</p></figcaption>
+        <figcaption><b>No score, no forecast</b><p>The file contains facts, quotations and calculations, with the formula shown next to each number. It gives no score, no rating, no forecast of our own and no opinion on pricing. The judgement remains with the investor.</p></figcaption>
         <img src="assets/img/screens/platform_v21_debt_dec2026.webp" alt="The Debt tab of the platform: cash, debt due and net debt, with a pop-up that shows how net debt was calculated and which facts it rests on" width="1600" height="841" loading="lazy">
       </figure>
     </div>
@@ -1293,13 +1296,13 @@ body.pf-on #site{display:none!important}
         <p class="s-kicker">2 · Network</p>
         <h2>A network of mid-caps, funds and co-investors.</h2>
       </div>
-      <p class="s-lede">A German company may be a perfect fit for a Portuguese investor, yet the two have never heard of each other. VanillaBonds builds the network that connects them.</p>
+      <p class="s-lede">A German company may fit a Portuguese investor&rsquo;s mandate even though they do not know each other. VanillaBonds builds the network that connects them.</p>
     </div>
     <div class="s-art s-art--net"><!-- NETWORK --><svg class="s-net s-net--wide" viewBox="0 0 1200 520" role="img" aria-label="Five mid-caps on the left. Lines of light run from each of them into VanillaBonds in the middle, which holds one fact file per company and every fund&#8217;s criteria, and from there first to three funds and then to three co-investors on the right."><g style="--d:0.00s"><path class="lt-way" d="M130 110C330 110 330 260 490 260"/><path class="lt-light" pathLength="1" d="M130 110C330 110 330 260 490 260"/></g><g style="--d:0.35s"><path class="lt-way" d="M130 185C330 185 330 260 490 260"/><path class="lt-light" pathLength="1" d="M130 185C330 185 330 260 490 260"/></g><g style="--d:0.70s"><path class="lt-way" d="M130 260C330 260 330 260 490 260"/><path class="lt-light" pathLength="1" d="M130 260C330 260 330 260 490 260"/></g><g style="--d:1.05s"><path class="lt-way" d="M130 335C330 335 330 260 490 260"/><path class="lt-light" pathLength="1" d="M130 335C330 335 330 260 490 260"/></g><g style="--d:1.40s"><path class="lt-way" d="M130 410C330 410 330 260 490 260"/><path class="lt-light" pathLength="1" d="M130 410C330 410 330 260 490 260"/></g><g style="--d:2.00s"><path class="lt-way" d="M710 260C880 260 880 120 1046 120"/><path class="lt-light" pathLength="1" d="M710 260C880 260 880 120 1046 120"/><rect class="lt-ring lt-ring--box" x="1046" y="107" width="26" height="26" rx="5"/></g><g style="--d:2.30s"><path class="lt-way" d="M710 260C880 260 880 185 1046 185"/><path class="lt-light" pathLength="1" d="M710 260C880 260 880 185 1046 185"/><rect class="lt-ring lt-ring--box" x="1046" y="172" width="26" height="26" rx="5"/></g><g style="--d:2.60s"><path class="lt-way" d="M710 260C880 260 880 250 1046 250"/><path class="lt-light" pathLength="1" d="M710 260C880 260 880 250 1046 250"/><rect class="lt-ring lt-ring--box" x="1046" y="237" width="26" height="26" rx="5"/></g><g style="--d:3.10s"><path class="lt-way" d="M710 260C880 260 880 335 1050 335"/><path class="lt-light" pathLength="1" d="M710 260C880 260 880 335 1050 335"/><circle class="lt-ring" cx="1059" cy="335" r="9"/></g><g style="--d:3.35s"><path class="lt-way" d="M710 260C880 260 880 385 1050 385"/><path class="lt-light" pathLength="1" d="M710 260C880 260 880 385 1050 385"/><circle class="lt-ring" cx="1059" cy="385" r="9"/></g><g style="--d:3.60s"><path class="lt-way" d="M710 260C880 260 880 435 1050 435"/><path class="lt-light" pathLength="1" d="M710 260C880 260 880 435 1050 435"/><circle class="lt-ring" cx="1059" cy="435" r="9"/></g><circle cx="120" cy="110" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="120" cy="185" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="120" cy="260" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="120" cy="335" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="120" cy="410" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text x="120" y="478" text-anchor="middle">Mid-caps</text><rect x="490" y="195" width="220" height="130" rx="6" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text class="lt-h" x="600.0" y="235" text-anchor="middle">VanillaBonds</text><text x="600.0" y="271" text-anchor="middle">One fact file per company</text><text x="600.0" y="297" text-anchor="middle">Every fund&#8217;s criteria</text><rect x="1046" y="107" width="26" height="26" rx="5" fill="#16304D" stroke="#E3C25A" stroke-width="2"/><rect x="1046" y="172" width="26" height="26" rx="5" fill="#16304D" stroke="#E3C25A" stroke-width="2"/><rect x="1046" y="237" width="26" height="26" rx="5" fill="#16304D" stroke="#E3C25A" stroke-width="2"/><text x="1059" y="78" text-anchor="middle">Funds</text><circle cx="1059" cy="335" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="1059" cy="385" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="1059" cy="435" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text x="1059" y="478" text-anchor="middle">Co-investors</text></svg><svg class="s-net s-net--tall" viewBox="0 0 600 730" role="img" aria-label="Five mid-caps at the top. Lines of light run from each of them into VanillaBonds in the middle, and from there first to three funds and then to three co-investors at the bottom."><g style="--d:0.00s"><path class="lt-way" d="M100 112C100 210 300 200 300 290"/><path class="lt-light" pathLength="1" d="M100 112C100 210 300 200 300 290"/></g><g style="--d:0.35s"><path class="lt-way" d="M200 112C200 210 300 200 300 290"/><path class="lt-light" pathLength="1" d="M200 112C200 210 300 200 300 290"/></g><g style="--d:0.70s"><path class="lt-way" d="M300 112C300 210 300 200 300 290"/><path class="lt-light" pathLength="1" d="M300 112C300 210 300 200 300 290"/></g><g style="--d:1.05s"><path class="lt-way" d="M400 112C400 210 300 200 300 290"/><path class="lt-light" pathLength="1" d="M400 112C400 210 300 200 300 290"/></g><g style="--d:1.40s"><path class="lt-way" d="M500 112C500 210 300 200 300 290"/><path class="lt-light" pathLength="1" d="M500 112C500 210 300 200 300 290"/></g><g style="--d:2.00s"><path class="lt-way" d="M300 420C300 520 110 510 110 607"/><path class="lt-light" pathLength="1" d="M300 420C300 520 110 510 110 607"/><rect class="lt-ring lt-ring--box" x="97" y="607" width="26" height="26" rx="5"/></g><g style="--d:2.30s"><path class="lt-way" d="M300 420C300 520 180 510 180 607"/><path class="lt-light" pathLength="1" d="M300 420C300 520 180 510 180 607"/><rect class="lt-ring lt-ring--box" x="167" y="607" width="26" height="26" rx="5"/></g><g style="--d:2.60s"><path class="lt-way" d="M300 420C300 520 250 510 250 607"/><path class="lt-light" pathLength="1" d="M300 420C300 520 250 510 250 607"/><rect class="lt-ring lt-ring--box" x="237" y="607" width="26" height="26" rx="5"/></g><g style="--d:3.10s"><path class="lt-way" d="M300 420C300 520 370 510 370 611"/><path class="lt-light" pathLength="1" d="M300 420C300 520 370 510 370 611"/><circle class="lt-ring" cx="370" cy="620" r="9"/></g><g style="--d:3.35s"><path class="lt-way" d="M300 420C300 520 430 510 430 611"/><path class="lt-light" pathLength="1" d="M300 420C300 520 430 510 430 611"/><circle class="lt-ring" cx="430" cy="620" r="9"/></g><g style="--d:3.60s"><path class="lt-way" d="M300 420C300 520 490 510 490 611"/><path class="lt-light" pathLength="1" d="M300 420C300 520 490 510 490 611"/><circle class="lt-ring" cx="490" cy="620" r="9"/></g><circle cx="100" cy="102" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="200" cy="102" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="300" cy="102" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="400" cy="102" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="500" cy="102" r="10" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text x="300" y="58" text-anchor="middle">Mid-caps</text><rect x="140" y="290" width="320" height="130" rx="6" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text class="lt-h" x="300.0" y="330" text-anchor="middle">VanillaBonds</text><text x="300.0" y="366" text-anchor="middle">One fact file per company</text><text x="300.0" y="392" text-anchor="middle">Every fund&#8217;s criteria</text><rect x="97" y="607" width="26" height="26" rx="5" fill="#16304D" stroke="#E3C25A" stroke-width="2"/><rect x="167" y="607" width="26" height="26" rx="5" fill="#16304D" stroke="#E3C25A" stroke-width="2"/><rect x="237" y="607" width="26" height="26" rx="5" fill="#16304D" stroke="#E3C25A" stroke-width="2"/><text x="180" y="684" text-anchor="middle">Funds</text><circle cx="370" cy="620" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="430" cy="620" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><circle cx="490" cy="620" r="9" fill="#16304D" stroke="#B9C9DB" stroke-width="1.5"/><text x="430" y="684" text-anchor="middle">Co-investors</text></svg><!-- /NETWORK --></div>
     <div class="s-pts s-pts--3">
-      <div class="s-pt"><b>Mid-caps</b><p>Every admitted company is shown to every investor it fits, in any country: investors it does not know today.</p></div>
-      <div class="s-pt"><b>Funds</b><p>Each fund states its criteria once and sees only the companies that meet them. It agrees the terms with the company and takes a substantial part.</p></div>
-      <div class="s-pt"><b>Co-investors</b><p>Family offices and other professional investors join on the fund&rsquo;s terms, in pieces of €100,000. They read the same checked fact file, so they can take part without a credit team of their own.</p></div>
+      <div class="s-pt"><b>Mid-caps</b><p>Every admitted company is shown to every investor whose criteria it meets, in any country: investors it does not know today.</p></div>
+      <div class="s-pt"><b>Funds</b><p>Each fund enters its criteria once and sees only the companies that meet them. It agrees the terms with the company and takes a substantial part of the issue.</p></div>
+      <div class="s-pt"><b>Co-investors</b><p>Family offices and other professional investors join on the fund&rsquo;s terms, in denominations of €100,000. They receive the same verified fact file, so they can take a participation with a limited credit team.</p></div>
     </div>
   </div>
 </section>
@@ -1314,20 +1317,20 @@ body.pf-on #site{display:none!important}
       <div class="s-headrow">
         <p class="s-kicker">3 · Bond</p>
         <h2>One standard bond.</h2>
-        <p class="s-lede">The contract follows a standard template, so investors know the set-up before they read the deal. The format has been in use since 1993. No rating and no prospectus are needed.</p>
+        <p class="s-lede">The bond terms follow a standard template, so investors know the structure before they read the transaction documents. The format has been in use since 1993. No credit rating and no prospectus are required.</p>
       </div>
       <div>
         <dl class="s-terms">
         <div><dt>Size</dt><dd>€20 to 100 million</dd></div>
         <div><dt>Currency</dt><dd>Euro</dd></div>
-        <div><dt>Term</dt><dd>Three, four or five years, repaid in one payment at the end</dd></div>
-        <div><dt>Interest</dt><dd>Floating: three-month Euribor plus a margin set with the fund, paid each quarter</dd></div>
-        <div><dt>Ranking</dt><dd>Senior, secured by default</dd></div>
-        <div><dt>Early repayment</dt><dd>By the company from two years after issue, at a premium</dd></div>
-        <div><dt>Pieces</dt><dd>€100,000 each, and they can be sold to other investors</dd></div>
+        <div><dt>Tenor</dt><dd>Three, four or five years; bullet repayment at maturity</dd></div>
+        <div><dt>Coupon</dt><dd>Floating rate: three-month Euribor plus a margin agreed with the fund; paid quarterly</dd></div>
+        <div><dt>Ranking</dt><dd>Senior secured as standard</dd></div>
+        <div><dt>Early redemption</dt><dd>Call option for the company from two years after issue, at a premium</dd></div>
+        <div><dt>Denomination</dt><dd>€100,000; the bonds can be sold to other investors</dd></div>
         <div><dt>Documentation</dt><dd>The Nordic standard, with one independent trustee for all investors</dd></div>
         <div><dt>Investors</dt><dd>Professional investors only</dd></div>
-        <div><dt>Fee</dt><dd>2 to 2.5%, paid once by the company at issue. Investors pay nothing.</dd></div>
+        <div><dt>Fee</dt><dd>2 to 2.5%, paid once by the company at issue. Investors pay no fee.</dd></div>
       </dl>
         <p class="s-note s-terms-note">Indicative terms, from our house term sheet.</p>
       </div>
@@ -1350,16 +1353,16 @@ body.pf-on #site{display:none!important}
       <div class="s-aud-card">
         <p class="s-kicker">Funds</p>
         <h3>Companies you do not see today.</h3>
-        <p>From all of Europe, on your own criteria, each with a checked fact file.</p>
+        <p>From all of Europe, on your own criteria, each with a verified fact file.</p>
       </div>
       <div class="s-aud-card">
         <p class="s-kicker">Family offices</p>
-        <h3>A part, without a credit team.</h3>
-        <p>The same checked file as the fund, and a bond you can sell.</p>
+        <h3>A participation, with a limited credit team.</h3>
+        <p>The same verified fact file as the fund, and a tradable bond.</p>
       </div>
     </div>
     <div class="s-proc-foot">
-      <p class="s-note">VanillaBonds has not issued a bond yet. The ten weeks and the fee are targets.</p>
+      <p class="s-note">VanillaBonds is validating its concept; no bonds have yet been issued. Timelines and fees are indicative.</p>
       <p class="s-proc-links"><a class="s-link" href="#process">The process, step by step</a><a class="s-link" href="platform/" target="_blank" rel="noopener">View the platform demo</a></p>
     </div>
   </div>
@@ -1379,7 +1382,7 @@ body.pf-on #site{display:none!important}
     </div>
     <div class="s-status">
       <b>Where we stand</b>
-      <p>VanillaBonds has not issued a bond yet. The ten weeks and the fee are targets.</p>
+      <p>VanillaBonds is validating its concept; no bonds have yet been issued. Timelines and fees are indicative.</p>
     </div>
   </div>
 </section>
@@ -1394,11 +1397,11 @@ body.pf-on #site{display:none!important}
     <div>
       <dl class="s-terms">
         <div><dt>Licence</dt><dd>Investment firm under MiFID II, the EU&rsquo;s rules for investment services</dd></div>
-        <div><dt>Service</dt><dd>Placing bonds with professional investors, without a firm commitment</dd></div>
+        <div><dt>Service</dt><dd>Placing bonds with professional investors, without a firm commitment (best-efforts placement)</dd></div>
         <div><dt>Supervisor</dt><dd>The Dutch Authority for the Financial Markets (AFM), Amsterdam</dd></div>
-        <div><dt>Valid in</dt><dd>Every country of the EU and the EEA, on the one licence</dd></div>
+        <div><dt>Valid in</dt><dd>Every country of the EU and the EEA, with one licence</dd></div>
         <div><dt>Timetable</dt><dd>Application in mid-2027, decision expected in mid-2028</dd></div>
-        <div><dt>Until then</dt><dd>The fact file only: checked company information, no placing of bonds</dd></div>
+        <div><dt>Until then</dt><dd>The fact file only: verified company information, no bond placement</dd></div>
       </dl>
       <p class="s-note s-terms-note">Planned. The application has not been filed yet.</p>
     </div>
@@ -1414,8 +1417,8 @@ body.pf-on #site{display:none!important}
     <div class="s-pts">
       <div class="s-pt"><b>No advice</b><p>We give no investment advice. The judgement stays with the investor.</p></div>
       <div class="s-pt"><b>No rating</b><p>The fact file holds facts and calculations. It gives no opinion on creditworthiness.</p></div>
-      <div class="s-pt"><b>No client money</b><p>We do not hold client money and take no bond onto our own books.</p></div>
-      <div class="s-pt"><b>Professional investors only</b><p>Bonds are offered to professional investors, in pieces of €100,000. Such an offer needs no prospectus.</p></div>
+      <div class="s-pt"><b>No client money</b><p>We do not hold client money and do not underwrite bonds.</p></div>
+      <div class="s-pt"><b>Professional investors only</b><p>Bonds are offered to professional investors, in denominations of €100,000. Such an offer needs no prospectus.</p></div>
     </div>
   </div>
 </section>
@@ -1426,7 +1429,7 @@ body.pf-on #site{display:none!important}
       <div class="s-headrow">
         <p class="s-kicker">Data</p>
         <h2>Company documents stay in the EU.</h2>
-        <p class="s-lede">A company hands us its accounts and contracts. This is how we will keep them.</p>
+        <p class="s-lede">A company provides its financial statements and agreements. This is how we will keep them.</p>
       </div>
       <div class="s-pts s-pts--1">
         <div class="s-pt"><b>Held in the EU</b><p>Documents and fact files are stored on servers in the European Union. The AI that reads them runs there too.</p></div>
@@ -1470,7 +1473,7 @@ body.pf-on #site{display:none!important}
     </div>
     <div class="s-team">
       <div class="s-person">
-        <img src="assets/img/team-sam-large.png" alt="" width="352" height="352" loading="lazy">
+        <img src="assets/img/team-sam-cutout.png" alt="" width="352" height="352" loading="lazy">
         <b>Sam Lakmaker</b>
         <span>Structure · Licence · Economics</span>
         <small>Experience</small>
@@ -1479,7 +1482,7 @@ body.pf-on #site{display:none!important}
         <div><p>BSc Econometrics, Erasmus</p><p>MSc Financial and Insurance Mathematics, LMU</p></div>
       </div>
       <div class="s-person">
-        <img src="assets/img/team-finn-large.png" alt="" width="352" height="352" loading="lazy">
+        <img src="assets/img/team-finn-cutout.png" alt="" width="352" height="352" loading="lazy">
         <b>Finn Goerlich</b>
         <span>Product · AI engineering</span>
         <small>Experience</small>
@@ -1488,7 +1491,7 @@ body.pf-on #site{display:none!important}
         <div><p>BSc Physics, LMU (2027)</p></div>
       </div>
       <div class="s-person">
-        <img src="assets/img/team-sebastian-large.png" alt="" width="352" height="352" loading="lazy">
+        <img src="assets/img/team-sebastian-cutout.png" alt="" width="352" height="352" loading="lazy">
         <b>Sebastian Aardoom</b>
         <span>Financial analysis</span>
         <small>Experience</small>
@@ -1509,7 +1512,7 @@ body.pf-on #site{display:none!important}
     <div class="s-contact-head">
       <p class="s-kicker">Contact</p>
       <h1 class="s-h">Contact us.</h1>
-      <p class="s-lede">Tell us who you are and what you would like to know. We will come back to you.</p>
+      <p class="s-lede">Please tell us who you are and what you would like to know. We will reply to you.</p>
       <p class="s-note">Or write to contact@vanillabonds.com</p>
     </div>
     <form class="s-form" id="s-form" novalidate>
@@ -1576,7 +1579,7 @@ body.pf-on #site{display:none!important}
         <li><a href="platform/" target="_blank" rel="noopener">Platform demo</a></li>
       </ul>
     </div>
-    <p class="s-fine">Informational only. Nothing here is an offer of securities, investment advice or a solicitation. Any future offering would be for professional investors under MiFID&nbsp;II only, in denominations of €100,000, placed under an investment-firm licence that VanillaBonds applies for in its own name; no bond is placed before it is granted. The platform demo and the screens on this page are illustrative. Own figures unless a source is named. © 2026 VanillaBonds.</p>
+    <p class="s-fine">Informational only. Nothing here is an offer of securities, investment advice or a solicitation. Any future offering would be for professional investors under MiFID&nbsp;II only, in denominations of €100,000, placed under an investment-firm licence that VanillaBonds applies for in its own name; no bond is placed before it is granted. The platform demo and the screens on this page are illustrative. Own estimates unless a source is named. © 2026 VanillaBonds.</p>
   </div>
 </footer>
 </div>
@@ -1584,27 +1587,6 @@ body.pf-on #site{display:none!important}
 <!-- PLATFORM DEMO: shown instead of the site while the address ends in #platform.
      Since 3 Dec 2026 the site's "Platform demo" links no longer lead here: for now they open platform v2.1 (10_website/platform_v2_1/app.html) at its
      private artifact address, in a new tab. This older demo is still reachable by the address. Before the site goes live the links need a public address. -->
-<div class="pf" id="platform" hidden>
-  <header class="pf-top">
-    <div class="pf-wrap pf-top-in">
-      <a class="pf-brand" href="#top" aria-label="VanillaBonds, back to the site"><img class="logo-light" src="assets/img/logo.png" alt="" width="30" height="30"><img class="logo-dark" src="assets/img/logo-white.png" alt="" width="30" height="30"><b>VANILLABONDS</b></a>
-      <nav class="pf-tabs" aria-label="Platform"></nav>
-      <div class="pf-side">
-        <div class="pf-role" role="group" aria-label="View the platform as">
-          <button type="button" data-role="co">Co-investor</button>
-          <button type="button" data-role="anchor">Anchor</button>
-          <button type="button" data-role="mid">Mid-cap</button>
-        </div>
-        <a class="btn btn--sm pf-exit" href="#top" aria-label="Back to the site"><span>Back to the site</span></a>
-      </div>
-    </div>
-  </header>
-  <p class="pf-wrap pf-demo-note"><span class="chip chip--gold">Demo</span>Every company, figure and investor on these pages is fictitious.</p>
-  <div class="pf-wrap pf-main" id="pf-main" tabindex="-1"></div>
-  <dialog class="pf-dlg" id="pf-dlg" aria-labelledby="pf-dlg-h"></dialog>
-  <div class="pf-toast" id="pf-toast" role="status" aria-live="polite"></div>
-</div>
-
 <script>
 /* VanillaBonds redesign draft: appearance (review tool) and the phone menu. Nothing on the site moves or waits for a script. */
 (function () {
@@ -1701,7 +1683,7 @@ body.pf-on #site{display:none!important}
         .then(function (j) {
           if (!j || j.success !== true) throw new Error('not accepted');
           form.reset(); form.querySelector('.s-extra').hidden = true;
-          say('Thank you. Your message has been sent, and we will come back to you.');
+          say('Thank you. Your message has been sent, and we will reply to you.');
         })
         .catch(function () { say('Your message could not be sent. Please write to contact@vanillabonds.com.'); })
         .then(function () { send.disabled = false; note.focus(); });
@@ -1760,796 +1742,6 @@ body.pf-on #site{display:none!important}
   /* ---- the film stands still for viewers who ask for less motion ---- */
   var vid = document.getElementById('herovid');
   if (vid && matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); }
-})();
-</script>
-
-<script>
-/* Platform demo (#platform). Moonfare's investor flow on the Trade Republic version's look: opportunities, a page per bond,
-   a three-step order, portfolio, documents. All data below is fictitious; the viewer's orders are kept in this browser only. */
-(function () {
-  'use strict';
-  var app = document.getElementById('platform');
-  if (!app) return;
-  var body = document.body, main = document.getElementById('pf-main'), dlg = document.getElementById('pf-dlg'), toastEl = document.getElementById('pf-toast');
-
-  /* ---------- helpers ---------- */
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function eur(n) { return '€' + Math.round(n).toLocaleString('en-GB'); }
-  function em(n) { var r = Math.round(n * 10) / 10; return '€' + r.toLocaleString('en-GB', { minimumFractionDigits: r % 1 ? 1 : 0, maximumFractionDigits: 1 }) + 'm'; }
-  function bp(n) { return 'E+' + n; }
-  function pct(a, b) { return Math.max(0, Math.min(100, a / b * 100)); }
-  function icon(d, cls) { return '<svg class="' + (cls === undefined ? 'ico' : cls) + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
-  var I = {
-    doc: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5zM14 3v5h5M9 12h6M9 15h3',
-    check: 'M20 6 9 17l-5-5',
-    x: 'M6 6l12 12M18 6 6 18',
-    lock: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2',
-    bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4',
-    arrow: 'M4 12h15M13 6l6 6-6 6'
-  };
-
-  /* ---------- the four bonds (fictitious) ---------- */
-  var BONDS = [
-    { id: 'vandijk', name: 'Van Dijk Industrial Components', mono: 'VD', teaser: 'Industrial manufacturer, Netherlands',
-      sector: 'Industrial manufacturing', country: 'Netherlands', cc: 'NL', size: 50, spread: 575, tenor: 5, status: 'open', days: 7,
-      anchorsN: 3, anchorsM: 35, coN: 8, coM: 21.2,
-      desc: 'Makes precision-machined components, hydraulic sub-assemblies and drive-train parts for European makers of agricultural machinery, material handling and energy equipment. Three plants in the Netherlands and Poland. Owned by the founding family in its second generation.',
-      figures: [['Revenue 2025', '€142m'], ['EBITDA 2025', '€21.3m'], ['Net debt / EBITDA', '2.2×'], ['Employees', '610']],
-      uses: [['Refinance amortising term loans', '€32m'], ['Expand and automate the Venlo plant', '€18m']],
-      security: 'Senior secured: share pledge over the operating company', covenant: 'Net debt / EBITDA at most 3.5× when new debt is taken on',
-      facts: [['Revenue 2025', '€142m', 'Annual report 2025, p. 12'], ['EBITDA 2025', '€21.3m', 'Annual report 2025, p. 14'], ['Net debt / EBITDA', '2.2×', 'Derived, p. 41 and p. 14'], ['Capex plan 2026', '€15m', 'Budget 2026, p. 3 · board minutes, p. 2'], ['Order book, end of 2025', '€96m', 'Management presentation, p. 9'], ['Three largest customers', '38% of revenue', 'Annual report 2025, p. 22']],
-      qa: [['Is the Polish plant owned or leased?', 'Owned since 2019, free of mortgages. The share pledge covers it through the operating company.'], ['How exposed is revenue to one customer group?', 'Agricultural machinery is 44% of revenue in 2025; the largest single customer is 17%.']] },
-    { id: 'nordhaven', name: 'Nordhaven Logistics', mono: 'NL', teaser: 'Logistics company, Denmark',
-      sector: 'Transport and logistics', country: 'Denmark', cc: 'DK', size: 35, spread: 625, tenor: 4, status: 'anchor', days: 4,
-      anchorsN: 1, anchorsM: 8.75, coN: 0, coM: 0,
-      desc: 'Regional logistics and warehousing for Nordic industrial and consumer-goods customers. An owned and leased road fleet and four warehouses in Denmark and southern Sweden. The founding family holds 68%, a Nordic private equity fund 32%.',
-      figures: [['Revenue 2025', '€96m'], ['EBITDA 2025', '€14.1m'], ['Net debt / EBITDA', '2.9×'], ['Employees', '430']],
-      uses: [['Refinance fleet facilities', '€23m'], ['Warehouse automation in Kolding and Malmö', '€12m']],
-      security: 'Senior secured: pledge over the warehouse properties', covenant: 'Net debt / EBITDA at most 3.75× when new debt is taken on',
-      facts: [['Revenue 2025', '€96m', 'Annual report 2025, p. 8'], ['EBITDA 2025', '€14.1m', 'Annual report 2025, p. 9'], ['Net debt / EBITDA', '2.9×', 'Derived, p. 33 and p. 9'], ['Owned trucks', '212', 'Fleet and asset overview, p. 4']],
-      qa: [['Are figures in euros?', 'The company reports in Danish kroner; the fact file shows euros at the year-end rate, as stated on each line.']] },
-    { id: 'alpenwerk', name: 'Alpenwerk Packaging', mono: 'AP', teaser: 'Packaging maker, Austria',
-      sector: 'Packaging', country: 'Austria', cc: 'AT', size: 40, spread: 550, tenor: 5, status: 'soon', weeks: 3,
-      anchorsN: 0, anchorsM: 0, coN: 0, coM: 0,
-      desc: 'Corrugated and folding-carton packaging for food and consumer-goods brands in Austria, Bavaria and northern Italy. Two plants; family owned since 1961.',
-      figures: [['Revenue 2025', '€118m'], ['EBITDA 2025', '€17.6m'], ['Net debt / EBITDA', '2.4×'], ['Employees', '520']],
-      uses: [['A new corrugating line', '€22m'], ['Refinance bank loans', '€18m']],
-      security: 'To be set in the term sheet', covenant: 'To be set in the term sheet', facts: [], qa: [] },
-    { id: 'hallberg', name: 'Hallberg Fördertechnik', mono: 'HF', teaser: 'Conveyor systems, Germany',
-      sector: 'Conveyor and intralogistics systems', country: 'Germany', cc: 'DE', size: 30, spread: 600, tenor: 5, status: 'placed',
-      anchorsN: 3, anchorsM: 21, coN: 4, coM: 9,
-      desc: 'Designs, builds and services conveyor and sorting systems for warehouses and airports in Germany and Austria. A third of revenue is service contracts.',
-      figures: [['Revenue 2025', '€88m'], ['EBITDA 2025', '€12.4m'], ['Net debt / EBITDA', '2.6×'], ['Employees', '380']],
-      uses: [['Buy a regional service business', '€12m'], ['Refinance bank loans', '€18m']],
-      security: 'Senior secured: share pledge over the operating company', covenant: 'Net debt / EBITDA at most 3.5× when new debt is taken on',
-      facts: [['Revenue 2025', '€88m', 'Annual report 2025, p. 10'], ['EBITDA 2025', '€12.4m', 'Annual report 2025, p. 11'], ['Service share of revenue', '33%', 'Management presentation, p. 6']],
-      qa: [] }
-  ];
-  var BY = {}; BONDS.forEach(function (b) { BY[b.id] = b; });
-  var STATUS = { open: ['Open for orders', 'st-open'], anchor: ['Anchors deciding', 'st-anchor'], soon: ['Coming soon', 'st-soon'], placed: ['Placed', 'st-placed'] };
-  var PIECE = 100000, MIN = { co: 100000, anchor: 1000000 };
-
-  /* ---------- state: the view in memory, the viewer's own actions in this browser ---------- */
-  var KEY = 'vb-platform-demo-v1';
-  var S = { view: 'opps', bond: null, section: 'overview', filter: 'all', role: 'co', orders: [], notify: {}, questions: {}, mid: {} };
-  S.orders = [{ id: 'o-seed', bond: 'hallberg', amount: 250000, status: 'allocated', role: 'co' }];
-  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { ['role', 'orders', 'notify', 'questions', 'mid'].forEach(function (k) { if (sv[k]) S[k] = sv[k]; }); } } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ role: S.role, orders: S.orders, notify: S.notify, questions: S.questions, mid: S.mid })); } catch (e) {} }
-
-  function mine(id, status) { return S.orders.filter(function (o) { return o.bond === id && (!status || o.status === status); }); }
-  function sum(list) { return list.reduce(function (t, o) { return t + o.amount; }, 0); }
-  /* the book including the viewer's own pending orders */
-  function book(b) {
-    var own = mine(b.id, 'pending'), coOwn = sum(own.filter(function (o) { return o.role === 'co'; })) / 1e6, anOwn = sum(own.filter(function (o) { return o.role === 'anchor'; })) / 1e6;
-    return { a: b.anchorsM + anOwn, c: b.coM + coOwn, aN: b.anchorsN + (anOwn ? 1 : 0), cN: b.coN + (coOwn ? 1 : 0), aT: b.size * 0.7, cT: b.size * 0.3 };
-  }
-  function named(b) { return S.role === 'anchor' || b.status === 'open' || b.status === 'placed'; }
-  function title(b) { return named(b) ? b.name : b.teaser; }
-  function mono(b) { return named(b) ? b.mono : b.cc; }
-  function windowLine(b) {
-    if (b.status === 'open') return 'Book closes in ' + b.days + ' working days';
-    if (b.status === 'anchor') return S.role === 'anchor' ? 'Anchor decisions due in ' + b.days + ' working days' : 'Opens to co-investors once the anchors have committed';
-    if (b.status === 'soon') return 'Anchor window expected in about ' + b.weeks + ' weeks';
-    return 'Fully placed · ' + (b.anchorsN + b.coN) + ' investors';
-  }
-  function chip(b) { var s = STATUS[b.status]; return '<span class="chip ' + s[1] + '">' + s[0] + '</span>'; }
-  function bookBar(b, legend) {
-    var k = book(b), scale = Math.max(b.size, k.a + k.c), cov = (k.a + k.c) / b.size;
-    var html = '<div class="pf-book"><div class="pf-track" role="img" aria-label="' + esc('Book: anchors ' + em(k.a) + ', co-investors ' + em(k.c) + ', for a bond of ' + em(b.size)) + '"><i class="a" style="width:' + pct(k.a, scale) + '%"></i><i class="c" style="width:' + pct(k.c, scale) + '%"></i>' + (cov > 1 ? '<s style="left:' + pct(b.size, scale) + '%"></s>' : '') + '</div>';
-    if (legend) html += '<div class="pf-book-legend"><span><i style="background:var(--bar-hl)"></i>Anchors ' + em(k.a) + ' for ' + em(k.aT) + '</span><span><i style="background:var(--bar)"></i>Co-investors ' + em(k.c) + ' for ' + em(k.cT) + '</span>' + (cov > 1 ? '<span>Covered ' + cov.toFixed(2) + '×</span>' : '') + '</div>';
-    return html + '</div>';
-  }
-
-  /* ---------- views ---------- */
-  function vOpps() {
-    var counts = { all: BONDS.length }; BONDS.forEach(function (b) { counts[b.status] = (counts[b.status] || 0) + 1; });
-    var F = [['all', 'All'], ['open', 'Open for orders'], ['anchor', 'Anchors deciding'], ['soon', 'Coming soon'], ['placed', 'Placed']];
-    var list = BONDS.filter(function (b) { return S.filter === 'all' || b.status === S.filter; });
-    var h = '<div class="pf-head"><p class="pf-eyebrow">' + (S.role === 'anchor' ? 'For anchors' : 'For co-investors') + '</p><h1 class="pf-h1">Selected bonds</h1>' +
-      '<p class="pf-lede">Each company passed the hard criteria and has a fact file checked by two analysts. ' + (S.role === 'anchor' ? 'You see every bond first and decide in ten working days.' : 'You join on the anchors’ terms once they have committed.') + ' Vanilla does not rate or advise.</p></div>';
-    h += '<div class="pf-filters" role="group" aria-label="Filter by status">' + F.map(function (f) {
-      return '<button type="button" class="pf-filter" data-filter="' + f[0] + '" aria-pressed="' + (S.filter === f[0]) + '">' + f[1] + ' <b class="num">' + (counts[f[0]] || 0) + '</b></button>';
-    }).join('') + '</div>';
-    if (!list.length) return h + '<div class="pf-empty"><p>No bonds with this status right now.</p><button type="button" class="pf-link" data-filter="all">Show all bonds</button></div>';
-    h += '<div class="pf-grid">' + list.map(function (b) {
-      var own = mine(b.id);
-      return '<article class="pf-card"><div class="pf-card-top"><span class="pf-mono" aria-hidden="true">' + esc(mono(b)) + '</span>' + chip(b) + '</div>' +
-        '<div><h2><button type="button" class="pf-card-link" data-open="' + b.id + '">' + esc(title(b)) + '</button></h2><p class="pf-sub">' + esc(b.sector + ' · ' + b.country) + '</p></div>' +
-        '<div class="pf-figs"><div class="pf-fig"><b>' + em(b.size) + '</b><span>Bond size</span></div><div class="pf-fig"><b>' + bp(b.spread) + '</b><span>3M Euribor + bp</span></div><div class="pf-fig"><b>' + b.tenor + ' yrs</b><span>Repaid at the end</span></div></div>' +
-        (b.status === 'soon' ? '' : bookBar(b, false)) +
-        '<div class="pf-card-foot"><span>' + esc(own.length ? (own[0].status === 'pending' ? 'Your order: ' + eur(sum(own)) + ', pending' : 'You hold ' + eur(sum(own))) : windowLine(b)) + '</span><span class="pf-go" aria-hidden="true">View</span></div></article>';
-    }).join('') + '</div>';
-    return h;
-  }
-
-  var SECTIONS = [['overview', 'Overview'], ['terms', 'Terms'], ['facts', 'Fact file'], ['docs', 'Documents'], ['qa', 'Q&A'], ['risks', 'Risks']];
-  function locked(b) { return !named(b) || b.status === 'soon'; }
-  function vBond() {
-    var b = BY[S.bond]; if (!b) { S.view = 'opps'; return vOpps(); }
-    var h = '<button type="button" class="pf-back" data-view="opps">All bonds</button>';
-    h += '<div class="pf-bond-head"><div class="pf-bond-title"><span class="pf-mono" aria-hidden="true">' + esc(mono(b)) + '</span><div><h1>' + esc(title(b)) + '</h1><p class="pf-sub">' + esc(b.sector + ' · ' + b.country) + '</p></div>' + chip(b) + '</div>' +
-      '<dl class="pf-terms"><div><dt>Bond size</dt><dd>' + em(b.size) + '</dd></div><div><dt>Coupon</dt><dd>' + bp(b.spread) + '</dd></div><div><dt>Term</dt><dd>' + b.tenor + ' years</dd></div><div><dt>Smallest order</dt><dd>' + eur(MIN[S.role]) + '</dd></div><div><dt>Window</dt><dd>' + (b.status === 'open' || b.status === 'anchor' ? b.days + ' days' : b.status === 'soon' ? '~' + b.weeks + ' wks' : 'Closed') + '</dd></div></dl></div>';
-    h += '<div class="pf-layout"><div><div class="pf-sections" role="tablist" aria-label="Bond sections">' + SECTIONS.map(function (s) {
-      var on = S.section === s[0];
-      return '<button type="button" role="tab" id="pf-tab-' + s[0] + '" aria-controls="pf-sec" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-section="' + s[0] + '">' + s[1] + '</button>';
-    }).join('') + '</div><div class="pf-panel" id="pf-sec" role="tabpanel" aria-labelledby="pf-tab-' + S.section + '">' + section(b) + '</div></div>' + orderPanel(b) + '</div>';
-    return h;
-  }
-  function lockTile(b, what) {
-    var why = b.status === 'soon' ? 'The fact file is still being checked. It opens with the anchor window.' : 'Opens to co-investors when the anchors have committed. Anchors see it now.';
-    return '<div class="pf-tile"><span class="ico-badge" aria-hidden="true">' + icon(I.lock) + '</span><h2>' + what + ' not open yet</h2><p class="pf-text">' + why + '</p></div>';
-  }
-  function section(b) {
-    var k = book(b);
-    switch (S.section) {
-      case 'terms':
-        var rows = [['Issuer', title(b)], ['Size', em(b.size) + ', one standard bond'], ['Coupon', '3-month Euribor + ' + b.spread + ' basis points, floating, paid quarterly'], ['Term', b.tenor + ' years, repaid in full at the end'], ['Pieces', '€100,000 each, with an ISIN'], ['Ranking', b.security], ['Covenant', b.covenant], ['Documents', 'Nordic standard bond terms, one trustee'], ['Investors', 'Professional investors only. No prospectus'], ['Transfer', 'Transferable. Liquidity depends on demand'], ['Fees', 'None for investors. The company pays 2.0–2.5% once, at closing']];
-        return '<div class="pf-tile"><h2>Term sheet</h2><dl class="pf-dl">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></div>';
-      case 'facts':
-        if (locked(b)) return lockTile(b, 'The fact file is');
-        return '<div class="pf-tile"><h2>The fact file</h2><p class="pf-text">Every fact with its source and page. Drafted by AI, checked by two analysts independently, signed by a named credit professional. Checked, never audited.</p><div class="pf-scroll"><table class="pf-table"><thead><tr><th scope="col">Fact</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead><tbody>' +
-          b.facts.map(function (f) { return '<tr><td>' + esc(f[0]) + '</td><td class="num">' + esc(f[1]) + '</td><td>' + esc(f[2]) + '</td><td><span class="pf-signed">' + icon(I.check) + 'Signed</span></td></tr>'; }).join('') + '</tbody></table></div></div>';
-      case 'docs':
-        if (locked(b)) return lockTile(b, 'The data room is');
-        var DR = [['Term sheet', 'PDF · 4 pages'], ['Bond terms (Nordic standard)', 'PDF · 38 pages'], ['Fact file, signed', 'PDF · 22 pages'], ['Annual report 2025', 'PDF · 96 pages'], ['Financial statements 2024', 'PDF · 61 pages'], ['Management presentation', 'PDF · 28 pages'], ['Business plan 2026–2030', 'XLSX · 9 sheets']];
-        return '<div class="pf-tile"><h2>Data room</h2><div>' + DR.map(function (d) { return '<div class="pf-doc"><span class="ico-badge" aria-hidden="true">' + icon(I.doc) + '</span><div><b>' + esc(d[0]) + '</b><span>' + d[1] + '</span></div><button type="button" class="btn btn--sm" data-doc="1" aria-label="' + esc('Open ' + d[0]) + '">Open</button></div>'; }).join('') + '</div></div>';
-      case 'qa':
-        if (locked(b)) return lockTile(b, 'Q&A is');
-        var mineQ = S.questions[b.id] || [];
-        return '<div class="pf-tile"><h2>Questions and answers</h2><p class="pf-text">The company answers here. Every investor sees every answer.</p><div>' +
-          b.qa.map(function (q) { return '<div class="pf-qa"><b>' + esc(q[0]) + '</b><p>' + esc(q[1]) + '</p></div>'; }).join('') +
-          mineQ.map(function (q) { return '<div class="pf-qa"><b>' + esc(q) + '</b><span class="chip st-pending">Waiting for the company</span></div>'; }).join('') +
-          (b.qa.length || mineQ.length ? '' : '<p class="pf-help">No questions yet.</p>') + '</div>' +
-          (b.status === 'placed' ? '' : '<form class="pf-ask" data-ask="' + b.id + '" novalidate><label for="pf-q">Ask the company</label><textarea id="pf-q" name="q" maxlength="400" aria-describedby="pf-q-err"></textarea><span class="pf-err" id="pf-q-err" hidden>Write your question first.</span><div><button type="submit" class="btn btn--primary btn--sm">Send question</button></div></form>') + '</div>';
-      case 'risks':
-        return '<div class="pf-tile"><h2>Risks</h2><ul class="pf-risks"><li>The company may not pay interest or repay the bond. You can lose the full amount.</li><li>The bond has no credit rating. Vanilla does not rate or advise; you decide on the fact file.</li><li>The coupon floats with 3-month Euribor and falls when Euribor falls.</li><li>There is no guaranteed buyer. Selling before maturity depends on demand.</li><li>Covenants and security limit the risk of loss; they do not remove it.</li></ul></div>';
-      default:
-        var h = '<div class="pf-tile"><p class="pf-lab">The company</p><p class="pf-text">' + esc(named(b) ? b.desc : 'The company’s name, documents and fact file open to co-investors when the anchors have committed. Sector, country and terms are shown now.') + '</p>' +
-          (named(b) ? '<div class="pf-stats">' + b.figures.map(function (f) { return '<div class="pf-fig"><b>' + esc(f[1]) + '</b><span>' + esc(f[0]) + '</span></div>'; }).join('') + '</div>' : '') + '</div>';
-        h += '<div class="pf-tile"><p class="pf-lab">Use of the money</p><ul class="pf-list">' + b.uses.map(function (u) { return '<li><span>' + esc(u[0]) + '</span><b>' + esc(u[1]) + '</b></li>'; }).join('') + '<li><span>Total</span><b>' + em(b.size) + '</b></li></ul></div>';
-        if (b.status !== 'soon') h += '<div class="pf-tile"><p class="pf-lab">The book</p>' + bookBar(b, true) + '<p class="pf-help">' + k.aN + ' anchor' + (k.aN === 1 ? '' : 's') + (k.cN ? ' and ' + k.cN + ' co-investor' + (k.cN === 1 ? '' : 's') : '') + ' so far. Everyone buys on the same terms. ' + esc(windowLine(b)) + '.</p></div>';
-        return h;
-    }
-  }
-
-  function heldBox(list) {
-    var pend = list[0].status === 'pending';
-    return '<div class="pf-held"><span class="pf-help">' + (pend ? (list[0].role === 'anchor' ? 'Your binding ticket' : 'Your order') : 'You hold') + '</span><b>' + eur(sum(list)) + '</b><span class="chip ' + (pend ? 'st-pending' : 'st-held') + '" style="justify-self:start">' + (pend ? 'Pending allocation' : 'Allocated') + '</span></div>';
-  }
-  function orderPanel(b) {
-    var k = book(b), list = mine(b.id), h = '<aside class="pf-order" aria-label="Your order">';
-    if (b.status === 'placed') {
-      h += '<h2>Fully placed</h2>' + bookBar(b, true) + (list.length ? heldBox(list) + '<button type="button" class="btn btn--gold pf-full" data-view="portfolio">Open portfolio</button>' : '<p class="pf-help">' + b.anchorsN + ' anchors and ' + b.coN + ' co-investors bought this bond on the same terms.</p>');
-      return h + '</aside>';
-    }
-    if (b.status === 'soon' || (b.status === 'anchor' && S.role === 'co')) {
-      var on = !!S.notify[b.id];
-      h += '<h2>' + (b.status === 'soon' ? 'Not open yet' : 'Anchors decide first') + '</h2><p class="pf-help">' + esc(windowLine(b)) + '. ' + (b.status === 'soon' ? 'The fact file is being checked.' : 'Co-investors then join on the same terms.') + '</p>' +
-        (b.status === 'anchor' ? bookBar(b, true) : '') +
-        '<button type="button" class="btn btn--gold pf-full" data-notify="' + b.id + '" aria-pressed="' + on + '">' + (on ? 'We will tell you' : 'Tell me when it opens') + icon(on ? I.check : I.bell) + '</button>';
-      return h + '</aside>';
-    }
-    if (b.status === 'open' && S.role === 'anchor') {
-      h += '<h2>Anchor book closed</h2>' + bookBar(b, true) + '<p class="pf-help">' + b.anchorsN + ' anchors committed ' + em(b.anchorsM) + ' in the anchor window. Co-investors are filling the rest.</p>';
-      return h + '</aside>';
-    }
-    var anchor = S.role === 'anchor', pend = list.filter(function (o) { return o.status === 'pending' && o.role === S.role; });
-    h += '<h2>' + (anchor ? 'Your binding ticket' : 'Your order') + '</h2>' + bookBar(b, true);
-    if (pend.length) {
-      h += heldBox(pend) + '<p class="pf-help">' + (anchor ? 'Binding for ten working days. ' : '') + 'Allocation is confirmed when the ' + (anchor ? 'anchor window' : 'book') + ' closes, in ' + b.days + ' working days.</p><div class="pf-row"><button type="button" class="btn btn--gold" style="flex:1" data-order="' + b.id + '">Change amount</button><button type="button" class="btn btn--sm" data-cancel="' + pend[0].id + '">Cancel</button></div>';
-      return h + '</aside>';
-    }
-    h += '<dl class="pf-calc"><div><dt>Smallest ' + (anchor ? 'ticket' : 'order') + '</dt><dd>' + eur(MIN[S.role]) + '</dd></div><div><dt>Book so far</dt><dd>' + em(k.a + k.c) + ' for ' + em(b.size) + '</dd></div><div><dt>' + (anchor ? 'Decision due in' : 'Book closes in') + '</dt><dd>' + b.days + ' working days</dd></div></dl>' +
-      '<button type="button" class="btn btn--gold pf-full" data-order="' + b.id + '">' + (anchor ? 'Give a ticket' : 'Place an order') + icon(I.arrow) + '</button>' +
-      '<p class="pf-help">You pay at settlement, straight to the company’s paying agent. Vanilla never holds your money.</p>';
-    return h + '</aside>';
-  }
-
-  /* Portfolio in the manner of Trade Republic: the cards, then one large figure over a step chart with range chips and scrubbing,
-     then plain lists (Bonds, Orders, Coupons) with round logos, the name left and the amount right. Spread income only:
-     the Euribor part of each coupon is added on the day and is never estimated here. */
-  var RANGES = [['past', 'So far'], ['y1', '1 year'], ['all', 'To maturity']];
-  function holdingsTimeline() {
-    /* weeks from today; the seeded holding settled 21 weeks ago, coupons every 13 weeks; open orders settle about 3 weeks after the book closes */
-    var ev = [];
-    S.orders.forEach(function (o) {
-      var b = BY[o.bond], q = o.amount * b.spread / 4e4, start = o.id === 'o-seed' ? -21 : 3, n = b.tenor * 4;
-      for (var i = 1; i <= n; i++) ev.push({ t: start + 13 * i, v: q, p: o.status !== 'allocated', bond: b, k: i });
-    });
-    return ev.sort(function (a, b) { return a.t - b.t; });
-  }
-  function cum(ev, t, withPending) { return ev.reduce(function (s, e) { return s + (e.t <= t && (withPending || !e.p) ? e.v : 0); }, 0); }
-  function wk(t) { var a = Math.abs(Math.round(t)); return a === 0 ? 'Today' : t < 0 ? a + ' week' + (a === 1 ? '' : 's') + ' ago' : 'In ' + a + ' week' + (a === 1 ? '' : 's'); }
-  function vPortfolio() {
-    var alloc = S.orders.filter(function (o) { return o.status === 'allocated'; }), pend = S.orders.filter(function (o) { return o.status === 'pending'; });
-    var spreadYr = S.orders.reduce(function (t, o) { return t + o.amount * BY[o.bond].spread / 1e4; }, 0);
-    var ev = holdingsTimeline(), next = ev.filter(function (e) { return e.t > 0 && !e.p; })[0];
-    var h = '<div class="pf-head"><p class="pf-eyebrow">Portfolio</p><h1 class="pf-h1">Your bonds</h1><p class="pf-lede tr-two"><b>Allocated bonds and open orders,</b> with every coupon ahead.</p></div>';
-    h += '<div class="pf-kpis"><div class="pf-kpi inv"><span>Allocated</span><b>' + eur(sum(alloc)) + '</b><small>' + alloc.length + ' bond' + (alloc.length === 1 ? '' : 's') + '</small></div>' +
-      '<div class="pf-kpi"><span>Open orders</span><b>' + eur(sum(pend)) + '</b><small>' + (pend.length ? pend.length + ' waiting for allocation' : 'None') + '</small></div>' +
-      '<div class="pf-kpi"><span>Spread income, next 12 months</span><b>' + eur(spreadYr) + '</b><small>Plus 3M Euribor on the same amount</small></div>' +
-      '<div class="pf-kpi"><span>Next coupon</span><b>' + (next ? wk(next.t) : '—') + '</b><small>' + (next ? esc(next.bond.name) : 'After your first allocation') + '</small></div></div>';
-    if (!S.orders.length) return h + '<div class="pf-empty"><p>No bonds or orders yet.</p><button type="button" class="btn btn--primary btn--sm" data-view="opps">See open bonds</button></div>';
-    h += '<div class="pf-two"><div class="pf-panel">' + incomeTile(ev) + listTile('Bonds', alloc, false) + (pend.length ? listTile('Orders', pend, true) : '') + '</div><div class="pf-panel">' + couponTile(ev) +
-      '<div class="pf-tile tr-tile"><div class="tr-card pf-profile"><h2>Profile</h2><span class="pf-signed">' + icon(I.check) + 'Professional investor, MiFID II · checked</span><p class="pf-help">Questions about an order go to the deal team: contact@vanillabonds.com</p></div></div></div></div>';
-    return h;
-  }
-  function rangeEnd(ev) { var last = ev.length ? ev[ev.length - 1].t : 0; return S.range === 'past' ? 0 : S.range === 'all' ? last : 52; }
-  function incomeTile(ev) {
-    S.range = S.range || 'y1';
-    var t0 = -21, t1 = Math.max(rangeEnd(ev), 1), paid = cum(ev, 0, false), end = cum(ev, t1, false), endP = cum(ev, t1, true), hasP = endP > end;
-    var W = 600, H = 200, top = 12, maxV = Math.max(endP, 1);
-    function x(t) { return (t - t0) / (t1 - t0) * W; }
-    function y(v) { return H - v / maxV * (H - top); }
-    function path(withP) {
-      var d = 'M0 ' + H, v = 0;
-      ev.forEach(function (e) { if (e.t > t1 || (!withP && e.p)) return; d += 'H' + x(e.t).toFixed(1); v += e.v; d += 'V' + y(v).toFixed(1); });
-      return d + 'H' + W;
-    }
-    var today = x(0);
-    var endLab = S.range === 'past' ? 'Today' : S.range === 'y1' ? 'In 1 year' : 'Maturity', rl = { past: 'received so far', y1: 'within one year', all: 'until maturity' }[S.range];
-    return '<div class="pf-tile tr-tile"><div class="tr-card tr-income"><div class="tr-income-head"><h2>Income</h2><p class="tr-label">Spread income ' + rl + '</p>' +
-      '<p class="tr-big num" id="pf-inc-v">' + eur(S.range === 'past' ? paid : end) + '</p>' +
-      '<p class="tr-delta" id="pf-inc-d"><span class="tr-up">+' + eur(paid) + '</span> received so far' + (S.range === 'past' ? '' : ' · ' + eur(end - paid) + ' to come') + '</p></div>' +
-      '<div class="tr-chart" data-t0="' + t0 + '" data-t1="' + t1 + '"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-      '<defs><linearGradient id="pf-trg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ink);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--ink);stop-opacity:0"/></linearGradient></defs>' +
-      '<path class="tr-area" d="' + path(false) + 'V' + H + 'Z"/>' +
-      (hasP ? '<path class="tr-line tr-line--p" d="' + path(true) + '"/>' : '') +
-      '<path class="tr-line" d="' + path(false) + '"/>' +
-      (today > 0 && today < W ? '<line class="tr-today" x1="' + today + '" x2="' + today + '" y1="0" y2="' + H + '"/>' : '') +
-      '<line class="tr-scrub" x1="-10" x2="-10" y1="0" y2="' + H + '"/></svg>' +
-      '<span class="tr-endval num">' + eur(hasP ? endP : end) + '</span><span class="tr-dot" style="left:' + Math.min(100, Math.max(0, today / W * 100)) + '%;top:' + (y(paid) / H * 100) + '%"></span></div>' +
-      '<div class="tr-axis" aria-hidden="true"><span>' + wk(t0) + '</span>' + (S.range === 'past' ? '' : '<span style="left:' + (today / W * 100) + '%">Today</span>') + '<span>' + endLab + '</span></div>' +
-      '<div class="tr-ranges" role="group" aria-label="Range">' + RANGES.map(function (r) { return '<button type="button" data-range="' + r[0] + '" aria-pressed="' + (S.range === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
-      '<p class="pf-help">Spread part of each coupon. The Euribor part is added on the day.' + (hasP ? ' Dashed: your open orders, if allocated in full.' : '') + '</p></div></div>';
-  }
-  function listTile(title, list, pending) {
-    return '<div class="pf-tile tr-tile"><div class="tr-card"><h2>' + title + '</h2><ul class="tr-list">' + list.map(function (o) {
-      var b = BY[o.bond];
-      return '<li><button type="button" class="tr-row" data-open="' + b.id + '"><span class="tr-logo" aria-hidden="true">' + esc(b.mono) + '</span>' +
-        '<span class="tr-name"><b>' + esc(b.name) + '</b><span>' + bp(b.spread) + ' · ' + b.tenor + ' years · quarterly coupon</span></span>' +
-        '<span class="tr-amt"><b class="num">' + eur(o.amount) + '</b><span class="' + (pending ? 'tr-wait' : 'tr-up') + '">' + (pending ? 'Pending allocation' : 'Allocated') + '</span></span></button>' +
-        (pending ? '<button type="button" class="pf-link tr-cancel" data-cancel="' + o.id + '" aria-label="' + esc('Cancel the order in ' + b.name) + '">Cancel</button>' : '') + '</li>';
-    }).join('') + '</ul></div></div>';
-  }
-  function couponTile(ev) {
-    var up = ev.filter(function (e) { return e.t > 0; }).slice(0, 6);
-    return '<div class="pf-tile tr-tile"><div class="tr-card"><h2>Coupons</h2><ul class="tr-list">' + (up.length ? up.map(function (e) {
-      return '<li><div class="tr-row tr-row--static"><span class="tr-logo" aria-hidden="true">' + e.k + '</span><span class="tr-name"><b>' + wk(e.t) + ' · ' + eur(e.v) + '</b><span>' + esc(e.bond.name) + (e.p ? ' · if allocated' : ' · + Euribor') + '</span></span></div></li>';
-    }).join('') : '<li class="pf-help">No coupons scheduled.</li>') + '</ul></div></div>';
-  }
-  /* scrubbing: the large figure follows the pointer, as on their chart; leaving the chart restores it */
-  app.addEventListener('pointermove', function (e) {
-    var c = e.target.closest && e.target.closest('.tr-chart'); if (!c) return;
-    var r = c.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), t0 = +c.dataset.t0, t1 = +c.dataset.t1, t = Math.round(t0 + f * (t1 - t0));
-    var ev = holdingsTimeline(), ln = c.querySelector('.tr-scrub'), a = cum(ev, t, false), b = cum(ev, t, true);
-    ln.setAttribute('x1', f * 600); ln.setAttribute('x2', f * 600);
-    document.getElementById('pf-inc-v').textContent = eur(a);
-    document.getElementById('pf-inc-d').innerHTML = '<span class="tr-muted">' + wk(t) + '</span>' + (b > a ? ' · ' + eur(b) + ' with open orders' : '');
-  });
-  app.addEventListener('pointerout', function (e) {
-    var c = e.target.closest && e.target.closest('.tr-chart'); if (!c || c.contains(e.relatedTarget)) return;
-    if (S.view === 'portfolio') render();
-  });
-
-  function vDocs() {
-    var L = [];
-    S.orders.slice().reverse().forEach(function (o) {
-      var b = BY[o.bond];
-      if (o.status === 'pending') L.push([(o.role === 'anchor' ? 'Ticket confirmation · ' : 'Order confirmation · ') + b.name, 'Today · ' + eur(o.amount)]);
-      else if (o.id !== 'o-seed') L.push(['Allocation notice · ' + b.name, 'Today · ' + eur(o.amount) + ' allocated']);
-      else { L.push(['Coupon notice 1 · ' + b.name, '8 weeks ago · quarterly coupon']); L.push(['Settlement confirmation · ' + b.name, '21 weeks ago · ' + eur(o.amount)]); L.push(['Allocation notice · ' + b.name, '22 weeks ago · ' + eur(o.amount)]); }
-    });
-    L.push(['Investor profile · professional investor', 'Checked at onboarding']);
-    var h = '<div class="pf-head"><p class="pf-eyebrow">Documents</p><h1 class="pf-h1">Your documents</h1><p class="pf-lede">Confirmations, notices and statements, newest first. Company documents sit in each bond’s data room.</p></div>';
-    return h + '<div class="pf-tile">' + L.map(function (d) { return '<div class="pf-doc"><span class="ico-badge" aria-hidden="true">' + icon(I.doc) + '</span><div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div><button type="button" class="btn btn--sm" data-doc="1" aria-label="' + esc('Open ' + d[0]) + '">Open</button></div>'; }).join('') + '</div>';
-  }
-
-  var TABS = {
-    investor: [['opps', 'Opportunities'], ['portfolio', 'Portfolio'], ['docs', 'Documents']],
-    mid: [['midOverview', 'Overview'], ['midDocs', 'Documents'], ['midInvestors', 'Investors'], ['midQA', 'Q&A']]
-  };
-  var VIEWS = { opps: vOpps, bond: vBond, portfolio: vPortfolio, docs: vDocs };
-  function tabsFor() { return TABS[S.role === 'mid' ? 'mid' : 'investor']; }
-  function render(focus) {
-    var tabs = tabsFor();
-    if (!tabs.some(function (t) { return t[0] === S.view; }) && !(S.view === 'bond' && S.role !== 'mid')) S.view = tabs[0][0];
-    var v = S.view, nav = app.querySelector('.pf-tabs');
-    nav.innerHTML = tabs.map(function (t) { var cur = t[0] === v || (v === 'bond' && t[0] === 'opps'); return '<button type="button" data-view="' + t[0] + '"' + (cur ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join('');
-    app.querySelectorAll('.pf-role button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.role === S.role)); });
-    var fn = VIEWS[v];
-    main.innerHTML = fn ? fn() : '<div class="pf-empty"><p>This page is still being built.</p></div>';
-    if (focus) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
-  }
-  function go(view, extra) { S.view = view; if (extra) for (var k in extra) S[k] = extra[k]; render(true); }
-
-  var tt;
-  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 3200); }
-
-  /* ---------- the order dialog: amount, confirmations, review and sign, done ---------- */
-  var D = null;
-  function openOrder(id) {
-    var b = BY[id], prev = mine(id, 'pending').filter(function (o) { return o.role === S.role; })[0];
-    D = { b: b, step: 1, amount: prev ? prev.amount : MIN[S.role], checks: [false, false, false], err: '', edit: prev ? prev.id : null };
-    drawDlg(); if (!dlg.open) dlg.showModal();
-    var f = dlg.querySelector('#pf-amt'); if (f) f.focus();
-  }
-  function limits() { var k = book(D.b), own = D.edit ? sum(S.orders.filter(function (o) { return o.id === D.edit; })) / 1e6 : 0; return { min: MIN[S.role], max: Math.round(((S.role === 'anchor' ? k.aT - k.a : k.cT - k.c) + own) * 10) * 1e5 }; }
-  function check(a) {
-    var L = limits();
-    if (!a || isNaN(a)) return 'Enter an amount in euros.';
-    if (a < L.min) return 'The smallest ' + (S.role === 'anchor' ? 'ticket' : 'order') + ' is ' + eur(L.min) + '.';
-    if (a % PIECE) return 'Amounts go in pieces of €100,000. Try ' + eur(Math.round(a / PIECE) * PIECE || PIECE) + '.';
-    return '';
-  }
-  function drawDlg() {
-    var b = D.b, anchor = S.role === 'anchor', st = D.step, h = '<div class="pf-dlg-in">';
-    h += '<div class="pf-dlg-top"><span class="pf-eyebrow">' + (st < 4 ? 'Step ' + st + ' of 3 · ' : '') + esc(b.name) + '</span><button type="button" class="pf-x" data-close aria-label="Close">' + icon(I.x, '') + '</button></div>';
-    if (st < 4) h += '<div class="pf-steps" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '"></i>'; }).join('') + '</div>';
-    if (st === 1) {
-      var Q = anchor ? [1e6, 2.5e6, 5e6] : [1e5, 2e5, 5e5, 1e6];
-      h += '<h2 id="pf-dlg-h">' + (anchor ? 'How large is your ticket?' : 'How much would you like to invest?') + '</h2>' +
-        '<div class="pf-field"><label for="pf-amt">Amount in euros</label><div class="pf-money"><span aria-hidden="true">€</span><input class="pf-input" id="pf-amt" inputmode="numeric" autocomplete="off" value="' + (D.amount ? D.amount.toLocaleString('en-GB') : '') + '" aria-describedby="pf-amt-help pf-amt-err"' + (D.err ? ' aria-invalid="true"' : '') + '></div>' +
-        '<span class="pf-help" id="pf-amt-help">At least ' + eur(MIN[S.role]) + ', in pieces of €100,000. If the book is covered, orders are scaled back at allocation.</span><span class="pf-err" id="pf-amt-err"' + (D.err ? '' : ' hidden') + '>' + esc(D.err) + '</span></div>' +
-        '<div class="pf-quick" role="group" aria-label="Quick amounts">' + Q.map(function (v) { return '<button type="button" data-amt="' + v + '" aria-pressed="' + (D.amount === v) + '">' + (v >= 1e6 ? em(v / 1e6) : '€' + v / 1e3 + 'k') + '</button>'; }).join('') + '</div>' +
-        '<dl class="pf-sum" id="pf-sum1">' + sum1() + '</dl>' +
-        '<div class="pf-dlg-foot"><button type="button" class="btn btn--sm" data-close>Cancel</button><button type="button" class="btn btn--primary" data-next>Continue' + icon(I.arrow) + '</button></div>';
-    } else if (st === 2) {
-      var C = ['I am a professional investor under MiFID II. This is checked in my profile.', 'I have read the fact file, the term sheet and the bond terms.', 'I understand the bond is not rated, may be hard to sell, and that I can lose the full amount.'];
-      h += '<h2 id="pf-dlg-h">Confirm three things</h2><p class="pf-help">The same three for every investor. They go with your ' + (anchor ? 'ticket' : 'order') + '.</p><div class="pf-checks">' +
-        C.map(function (c, i) { return '<label class="pf-check"><input type="checkbox" data-chk="' + i + '"' + (D.checks[i] ? ' checked' : '') + '><span>' + c + '</span></label>'; }).join('') + '</div>' +
-        '<div class="pf-dlg-foot"><button type="button" class="btn btn--sm" data-prev>Back</button><button type="button" class="btn btn--primary" data-next' + (D.checks.every(Boolean) ? '' : ' disabled') + '>Continue' + icon(I.arrow) + '</button></div>';
-    } else if (st === 3) {
-      h += '<h2 id="pf-dlg-h">Review and sign</h2><dl class="pf-sum">' +
-        [['Bond', b.name + ', ' + b.tenor + ' years'], ['Amount', eur(D.amount)], ['Coupon', '3M Euribor + ' + b.spread + ' bp, quarterly'], ['Spread income per year', eur(D.amount * b.spread / 1e4)], [anchor ? 'Binding' : 'Allocation', anchor ? 'For ten working days' : 'When the book closes, in ' + b.days + ' working days'], ['Payment', 'At settlement, to the company’s paying agent']]
-          .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
-        '<p class="pf-help">Signing places a ' + (anchor ? 'binding ticket' : 'firm order') + ' on the same terms as every other investor. Vanilla never holds your money.</p>' +
-        '<div class="pf-dlg-foot"><button type="button" class="btn btn--sm" data-prev>Back</button><button type="button" class="btn btn--gold" data-sign' + (D.busy ? ' aria-busy="true"' : '') + '>' + (D.busy ? 'Signing…' : 'Sign ' + (anchor ? 'ticket' : 'order')) + icon(I.arrow) + '</button></div>';
-    } else {
-      h += '<span class="pf-done" aria-hidden="true">' + icon(I.check, '') + '</span><h2 id="pf-dlg-h">' + (anchor ? 'Ticket given' : 'Order received') + '</h2>' +
-        '<p class="pf-text">' + eur(D.amount) + ' in ' + esc(b.name) + '. ' + (anchor ? 'Your ticket is binding for ten working days; co-investors join once the anchors have committed.' : 'We confirm your allocation when the book closes in ' + b.days + ' working days.') + ' The confirmation is in your documents.</p>' +
-        '<div class="pf-dlg-foot"><button type="button" class="btn btn--sm" data-close>Back to the bond</button><button type="button" class="btn btn--primary" data-close data-view="portfolio">Open portfolio' + icon(I.arrow) + '</button></div>';
-    }
-    dlg.innerHTML = h + '</div>';
-  }
-  function sum1() { var a = D.amount || 0; return '<div><dt>Pieces</dt><dd>' + Math.floor(a / PIECE) + ' × €100,000</dd></div><div><dt>Spread income per year</dt><dd>' + eur(a * D.b.spread / 1e4) + '</dd></div><div><dt>Plus</dt><dd>3M Euribor on ' + eur(a) + '</dd></div>'; }
-  function cancelDlg(oid) {
-    var o = S.orders.filter(function (x) { return x.id === oid; })[0]; if (!o) return;
-    D = { cancel: oid };
-    dlg.innerHTML = '<div class="pf-dlg-in"><div class="pf-dlg-top"><span class="pf-eyebrow">' + esc(BY[o.bond].name) + '</span><button type="button" class="pf-x" data-close aria-label="Close">' + icon(I.x, '') + '</button></div>' +
-      '<h2 id="pf-dlg-h">Cancel your ' + (o.role === 'anchor' ? 'ticket' : 'order') + ' of ' + eur(o.amount) + '?</h2><p class="pf-text">It is withdrawn from the book. You can place a new one while the book is open.</p>' +
-      '<div class="pf-dlg-foot"><button type="button" class="btn btn--sm" data-close>Keep it</button><button type="button" class="btn btn--primary" data-confirm-cancel="' + oid + '">Cancel ' + (o.role === 'anchor' ? 'ticket' : 'order') + '</button></div></div>';
-    if (!dlg.open) dlg.showModal();
-  }
-  function readAmt() { var f = dlg.querySelector('#pf-amt'); if (f) D.amount = parseInt(f.value.replace(/[^0-9]/g, ''), 10) || 0; }
-
-  /* typing updates the summary and clears the error without redrawing the field */
-  dlg.addEventListener('input', function (e) {
-    if (e.target.id !== 'pf-amt') return;
-    readAmt(); D.err = ''; e.target.removeAttribute('aria-invalid');
-    dlg.querySelector('#pf-amt-err').hidden = true; dlg.querySelector('#pf-sum1').innerHTML = sum1();
-    dlg.querySelectorAll('[data-amt]').forEach(function (q) { q.setAttribute('aria-pressed', String(+q.dataset.amt === D.amount)); });
-  });
-  dlg.addEventListener('blur', function (e) { if (e.target.id === 'pf-amt' && D.amount) e.target.value = D.amount.toLocaleString('en-GB'); }, true);
-  dlg.addEventListener('change', function (e) {
-    var c = e.target.closest('[data-chk]'); if (c) { D.checks[+c.dataset.chk] = c.checked; var n = dlg.querySelector('[data-next]'); if (n) n.disabled = !D.checks.every(Boolean); }
-  });
-  dlg.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'pf-amt') { e.preventDefault(); var n = dlg.querySelector('[data-next]'); if (n) n.click(); } });
-  function focusHead() { var h = dlg.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } }
-  dlg.addEventListener('click', function (e) {
-    var t = e.target.closest('button'); if (!t) { if (e.target === dlg) dlg.close(); return; }
-    if (t.hasAttribute('data-amt')) { D.amount = +t.dataset.amt; D.err = ''; drawDlg(); dlg.querySelector('[data-amt="' + t.dataset.amt + '"]').focus(); return; }
-    if (t.hasAttribute('data-next')) {
-      if (D.step === 1) { readAmt(); D.err = check(D.amount); if (D.err) { drawDlg(); dlg.querySelector('#pf-amt').focus(); return; } }
-      D.step++; drawDlg(); focusHead(); return;
-    }
-    if (t.hasAttribute('data-prev')) { D.step--; drawDlg(); focusHead(); return; }
-    if (t.hasAttribute('data-sign')) {
-      if (D.busy) return;
-      D.busy = true; drawDlg();
-      setTimeout(function () {
-        if (D.edit) S.orders = S.orders.filter(function (o) { return o.id !== D.edit; });
-        S.orders.push({ id: 'o' + Date.now(), bond: D.b.id, amount: D.amount, status: 'pending', role: S.role });
-        save(); D.busy = false; D.step = 4; drawDlg(); render(); focusHead();
-      }, 700);
-      return;
-    }
-    if (t.hasAttribute('data-confirm-cancel')) {
-      var id = t.dataset.confirmCancel; S.orders = S.orders.filter(function (o) { return o.id !== id; }); save(); dlg.close(); render(); toast('Cancelled. It is no longer in the book.'); return;
-    }
-    if (t.hasAttribute('data-close')) { dlg.close(); if (t.dataset.view) go(t.dataset.view); }
-  });
-
-  /* ---------- page events ---------- */
-  app.addEventListener('click', function (e) {
-    var t = e.target.closest('button,a'); if (!t || dlg.contains(t)) return;
-    var d = t.dataset;
-    if (d.view) { go(d.view); return; }
-    if (d.role) {
-      if (S.role === d.role) return;
-      var wasMid = S.role === 'mid'; S.role = d.role; save();
-      if (d.role === 'mid' || wasMid) S.view = tabsFor()[0][0];
-      render(true);
-      toast(d.role === 'mid' ? 'Viewing as the company: Van Dijk Industrial Components.' : d.role === 'anchor' ? 'Viewing as an anchor: every bond first, binding tickets.' : 'Viewing as a co-investor: same terms, after the anchors.');
-      return;
-    }
-    if (d.filter) { S.filter = d.filter; render(); return; }
-    if (d.range) { S.range = d.range; render(); var rb = app.querySelector('[data-range="' + d.range + '"]'); if (rb) rb.focus(); return; }
-    if (d.open) { go('bond', { bond: d.open, section: 'overview' }); return; }
-    if (d.section) { S.section = d.section; render(); document.getElementById('pf-tab-' + d.section).focus(); return; }
-    if (d.order) { openOrder(d.order); return; }
-    if (d.cancel) { cancelDlg(d.cancel); return; }
-    if (d.notify) { S.notify[d.notify] = !S.notify[d.notify]; save(); render(); toast(S.notify[d.notify] ? 'We will tell you when it opens.' : 'Notification off.'); return; }
-    if (d.doc) { toast('Documents are not part of the demo.'); }
-  });
-  app.addEventListener('keydown', function (e) {
-    var t = e.target; if (t.getAttribute('role') !== 'tab' || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    var i = 0; SECTIONS.forEach(function (s, k) { if (s[0] === S.section) i = k; }); i = (i + (e.key === 'ArrowRight' ? 1 : SECTIONS.length - 1)) % SECTIONS.length;
-    S.section = SECTIONS[i][0]; render(); document.getElementById('pf-tab-' + S.section).focus(); e.preventDefault();
-  });
-  app.addEventListener('submit', function (e) {
-    var f = e.target.closest('[data-ask]'); if (!f) return; e.preventDefault();
-    var v = f.q.value.trim(), err = f.querySelector('#pf-q-err');
-    if (!v) { err.hidden = false; f.q.setAttribute('aria-invalid', 'true'); f.q.focus(); return; }
-    (S.questions[f.dataset.ask] = S.questions[f.dataset.ask] || []).push(v); save(); render(); toast('Question sent. Every investor will see the answer.');
-  });
-
-  /* ---------- API for the mid-cap module (a separate script below registers its views on VBPF.views) ---------- */
-  window.VBPF = { S: S, BONDS: BONDS, BY: BY, views: VIEWS, esc: esc, eur: eur, em: em, bp: bp, pct: pct, icon: icon, I: I, PIECE: PIECE,
-    save: save, toast: toast, render: render, go: go, book: book, mine: mine, sum: sum, app: app, main: main, dlg: dlg };
-
-  /* ---------- route: the demo replaces the site while the address ends in #platform ---------- */
-  function route() {
-    var on = location.hash === '#platform';
-    if (on === !app.hidden) return;
-    app.hidden = !on; body.classList.toggle('pf-on', on);
-    if (on) { S.view = tabsFor()[0][0]; render(true); } else if (dlg.open) dlg.close();
-  }
-  window.addEventListener('hashchange', route);
-  window.addEventListener('DOMContentLoaded', route);
-  if (document.readyState !== 'loading') setTimeout(route, 0);
-})();
-</script>
-<script>
-/* Platform demo, the company's side (Mid-cap). Van Dijk Industrial Components sees its bond, the documents the analysts need,
-   the investors in the book with the allocation it confirms with Vanilla, and the questions that arrive through Vanilla.
-   Registers four views on window.VBPF. Every company, investor and figure is fictitious; state stays in this browser. */
-(function () {
-  'use strict';
-  var V = window.VBPF;
-  if (!V || !V.BY || !V.BY.vandijk) return;
-  var B = V.BY.vandijk, esc = V.esc, eur = V.eur, em = V.em, icon = V.icon, I = V.I, PIECE = V.PIECE, M = 1e6;
-
-  /* ---------- data (fictitious) ---------- */
-  var DOCS = [
-    ['ar', 'Annual reports', '2025, 2024 and 2023, audited', 1, 'checked'],
-    ['q3', 'Interim accounts', 'Q3 2026, January to September', 1, 'missing'],
-    ['bud', 'Budget', '2026', 1, 'review'],
-    ['bp', 'Business plan', '2026–2030', 0, 'checked'],
-    ['debt', 'Debt schedule and loan agreements', 'Current, every loan', 1, 'missing'],
-    ['art', 'Articles of association and register extract', 'Current, extract under three months old', 1, 'checked'],
-    ['sh', 'Shareholder structure', 'Current, up to the ultimate owners', 1, 'checked'],
-    ['cv', 'Management CVs', 'Board and management', 0, 'review']
-  ];
-  var ST = { missing: ['Missing', 'mc-miss'], review: ['In review', 'st-pending'], checked: ['Checked', 'st-held'] };
-  var INV = [
-    ['nb', 'Northbridge European Credit Fund', 'Credit fund', 'anchor', 15], ['mp', 'Meridian Private Debt Partners', 'Private debt manager', 'anchor', 12.5],
-    ['hm', 'Hanseatic Mutual Insurance', 'Insurer', 'anchor', 7.5], ['rp', 'Rhein Pension Fund', 'Pension fund', 'co', 5],
-    ['kc', 'Kestrel Credit Opportunities', 'Credit fund', 'co', 4], ['lc', 'Lindqvist Capital', 'Investment company', 'co', 3],
-    ['bs', 'Brabant Savings Bank', 'Bank treasury', 'co', 3], ['ma', 'Moselle Asset Management', 'Asset manager', 'co', 2.5],
-    ['af', 'Alster Family Office', 'Family office', 'co', 2], ['vh', 'Van Houten Family Office', 'Family office', 'co', 1],
-    ['am', 'Ammersee Family Office', 'Family office', 'co', 0.7]
-  ].map(function (r) { return { id: r[0], name: r[1], type: r[2], role: r[3], order: Math.round(r[4] * M) }; });
-  var SEEDQ = ['Which term loans are refinanced, and when do they mature?', 'Do the bond terms restrict dividends?'];
-  var TARGET = B.size * M;
-
-  /* ---------- state: S.mid is persisted by the core, ui lives in memory only ---------- */
-  function st() {
-    var m = V.S.mid;
-    if (!m || typeof m !== 'object') m = V.S.mid = {};
-    if (!m.docs) m.docs = {};
-    DOCS.forEach(function (d) { if (!m.docs[d[0]]) m.docs[d[0]] = { s: d[4] }; });
-    if (!m.extra) m.extra = [];
-    if (!m.facts) m.facts = { 0: 'ok', 1: 'ok', 2: 'ok', 3: 'ok' };
-    if (!m.notes) m.notes = {};
-    if (!m.filter) m.filter = 'all';
-    if (!m.answers) m.answers = [];
-    if (typeof m.reason !== 'string') m.reason = '';
-    return m;
-  }
-  var ui = { flag: {}, drafts: {}, up: null };
-  st().answers.forEach(function (a) { if (!B.qa.some(function (q) { return q[0] === a[0]; })) B.qa.push([a[0], a[1]]); });
-
-  /* ---------- helpers ---------- */
-  function commit() {
-    V.save(); V.render();
-    for (var i = 0; i < arguments.length; i++) { var el = document.getElementById(arguments[i]); if (el && !el.disabled) { el.focus(); return; } }
-  }
-  function today() { return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
-  function kb(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB'; }
-  function pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
-  function chip(cls, t) { return '<span class="chip ' + cls + '">' + t + '</span>'; }
-  function head(h1, lede) { return '<div class="pf-head"><p class="pf-eyebrow">Your bond</p><h1 class="pf-h1">' + h1 + '</h1><p class="pf-lede">' + lede + '</p></div>'; }
-  function kpi(cls, lab, val, sm) { return '<div class="pf-kpi ' + cls + '"><span>' + lab + '</span><b>' + val + '</b><small>' + sm + '</small></div>'; }
-  function isA(r) { return r.role === 'anchor'; }
-  function tot(list, k) { return list.reduce(function (t, r) { return t + (r[k] || 0); }, 0); }
-  function done() { var m = st(); return !!(m.allocConfirmed && m.snap); }
-  function ownOrders() { return V.S.orders.filter(function (o) { return o.bond === 'vandijk' && o.role === 'co' && o.status === 'pending'; }); }
-  /* everyone in the book: the seeded investors plus the viewer's own pending co-investor orders; after confirmation the snapshot */
-  function rows() {
-    if (done()) return st().snap;
-    return INV.concat(ownOrders().map(function (o) { return { id: 'own-' + o.id, oid: o.id, name: 'Your demo order (as co-investor)', type: 'Placed in this browser', role: 'co', order: o.amount }; }));
-  }
-  function nums(list) {
-    var an = list.filter(isA), co = list.filter(function (r) { return !isA(r); });
-    return { a: tot(an, 'order') / M, c: tot(co, 'order') / M, aN: an.length, cN: co.length };
-  }
-  /* the stated rule: anchors in full; the co-investor tranche pro rata to orders, rounded down to pieces, leftovers to the largest remainders */
-  function propose(list) {
-    var out = {}, an = list.filter(isA), co = list.filter(function (r) { return !isA(r); });
-    an.forEach(function (r) { out[r.id] = r.order; });
-    var pieces = Math.max(0, Math.round((TARGET - tot(an, 'order')) / PIECE)), demand = tot(co, 'order') / PIECE, used = 0;
-    if (demand <= pieces) { co.forEach(function (r) { out[r.id] = r.order; }); return out; }
-    var rem = co.map(function (r, i) { var x = r.order / PIECE * pieces / demand, f = Math.floor(x + 1e-9); used += f; out[r.id] = f * PIECE; return { id: r.id, r: x - f, o: r.order, i: i }; });
-    rem.sort(function (a, b) { return b.r - a.r || b.o - a.o || a.i - b.i; });
-    for (var k = 0; k < pieces - used && k < rem.length; k++) out[rem[k].id] += PIECE;
-    return out;
-  }
-  function alloc(r) {
-    var m = st(); if (done()) return r.alloc;
-    if (!m.alloc) return null;
-    return Math.max(0, Math.min(r.order, m.alloc[r.id] || 0));
-  }
-  function changed(list) { var p = propose(list); return !done() && !!st().alloc && list.some(function (r) { return alloc(r) !== p[r.id]; }); }
-  function allocated(list) { return list.reduce(function (t, r) { return t + (alloc(r) || 0); }, 0); }
-  function bar(k) {
-    var s = B.size, scale = Math.max(s, k.a + k.c), cov = (k.a + k.c) / s;
-    return '<div class="pf-book"><div class="pf-track" role="img" aria-label="' + esc('Book: anchors ' + em(k.a) + ', co-investors ' + em(k.c) + ', for a bond of ' + em(s)) + '"><i class="a" style="width:' + V.pct(k.a, scale) + '%"></i><i class="c" style="width:' + V.pct(k.c, scale) + '%"></i>' + (cov > 1 ? '<s style="left:' + V.pct(s, scale) + '%"></s>' : '') + '</div>' +
-      '<div class="pf-book-legend"><span><i style="background:var(--bar-hl)"></i>Anchors ' + em(k.a) + ' for ' + em(s * 0.7) + '</span><span><i style="background:var(--bar)"></i>Co-investors ' + em(k.c) + ' for ' + em(s * 0.3) + '</span>' + (cov > 1 ? '<span>Covered ' + cov.toFixed(2) + '×</span>' : '') + '</div></div>';
-  }
-  function openSeeds() { var m = st(); return SEEDQ.filter(function (q) { return !m.answers.some(function (a) { return a[0] === q; }); }); }
-  function openQ() { return openSeeds().concat((V.S.questions && V.S.questions.vandijk) || []); }
-  function openFacts() { var m = st(); return B.facts.filter(function (f, i) { return !m.facts[i]; }).length; }
-  function nextFact() { var m = st(); for (var j = 0; j < B.facts.length; j++) if (!m.facts[j] && !ui.flag[j]) return 'mc-ok-' + j; return 'mc-facts-h'; }
-
-  /* ---------- Overview ---------- */
-  V.views.midOverview = function () {
-    var m = st(), list = rows(), k = nums(list), fin = done(), cov = (k.a + k.c) / B.size, rate = (B.spread / 100).toFixed(2) + '%';
-    var h = head(esc(B.name), em(B.size) + ', ' + B.tenor + ' years, 3M Euribor + ' + rate + '. ' + (fin ? 'The book is closed and the allocation is confirmed.' : 'The co-investor book is open.'));
-    h += '<div class="pf-kpis">' + kpi('inv', 'Book', em(k.a + k.c), 'for ' + em(B.size) + (cov > 1 ? ' · Covered ' + cov.toFixed(2) + '×' : '')) +
-      kpi('', 'Anchors', em(k.a), 'Binding · ' + pl(k.aN, 'anchor')) +
-      kpi('', 'Co-investors', em(k.c), pl(k.cN, 'order') + ' for ' + em(B.size * 0.3)) +
-      (fin ? kpi('', 'Allocation', 'Confirmed', esc(m.on || 'Today')) : kpi('', 'Book closes in', B.days + ' days', 'Working days. Then you confirm the allocation.')) + '</div>';
-    var STEPS = [
-      ['First check', 'Passed the hard criteria. Admitted to the platform.', 'done'],
-      ['Fact file signed', 'Checked by two analysts. Signed by a named credit professional.', 'done'],
-      ['Anchor window', pl(k.aN, 'anchor') + ', ' + em(k.a) + ' binding.', 'done'],
-      ['Co-investor book', fin ? 'Closed with ' + em(k.a + k.c) + ' in orders.' : 'Open. ' + B.days + ' working days left.', fin ? 'done' : 'now'],
-      ['Allocation', fin ? 'Confirmed. Vanilla has told every investor.' : 'You confirm it with Vanilla when the book closes.', fin ? 'done' : 'next'],
-      ['Settlement', 'Money goes straight to your paying agent. Vanilla never holds it.', fin ? 'now' : 'next'],
-      ['Coupons and repayment', 'Coupons every quarter. Repaid in full after ' + B.tenor + ' years.', 'next']
-    ];
-    var LBL = { done: ['Done', 'st-held'], now: ['Now', 'st-pending'], next: ['Next', 'st-soon'] };
-    var tl = '<ol class="mc-tl">' + STEPS.map(function (s) {
-      return '<li class="mc-' + s[2] + '"' + (s[2] === 'now' ? ' aria-current="step"' : '') + '><span class="mc-dot" aria-hidden="true">' + (s[2] === 'done' ? icon(I.check, '') : '') + '</span><div><b>' + s[0] + '</b><p>' + esc(s[1]) + '</p></div>' + chip(LBL[s[2]][1], LBL[s[2]][0]) + '</li>';
-    }).join('') + '</ol>';
-    var miss = DOCS.filter(function (d) { return d[3] && m.docs[d[0]].s === 'missing'; }), nf = openFacts(), nq = openQ().length, T = [];
-    if (miss.length) T.push([pl(miss.length, 'required document') + ' missing', miss.map(function (d) { return d[1]; }).join(', ') + '.', 'midDocs', 'Upload']);
-    if (nf) T.push([pl(nf, 'fact') + ' to confirm', 'You confirm each fact in the fact file as CFO.', 'midDocs', 'Confirm']);
-    if (nq) T.push([pl(nq, 'investor question') + ' open', 'Answers go to every investor at the same time.', 'midQA', 'Answer']);
-    if (!fin) T.push(['Allocation to confirm', 'When the book closes. The demo lets you try it now.', 'midInvestors', 'Allocate']);
-    var todo = T.length ? '<ul class="mc-todo">' + T.map(function (t) { return '<li><div><b>' + t[0] + '</b><span>' + esc(t[1]) + '</span></div><button type="button" class="btn btn--sm" data-view="' + t[2] + '">' + t[3] + '</button></li>'; }).join('') + '</ul>' : '<p class="pf-help">Nothing open. Vanilla tells you when something needs you.</p>';
-    var lo = B.size * 0.02, hi = B.size * 0.025;
-    var costs = '<ul class="pf-list"><li><span>Vanilla’s fee, once at closing</span><b>2.0–2.5%</b></li><li><span>On ' + em(B.size) + '</span><b>€' + lo.toFixed(1) + '–' + hi.toFixed(2) + 'm</b></li>' +
-      '<li><span>Interest on the allocated amount</span><b>3M Euribor + ' + rate + '</b></li><li><span>Spread part per year on ' + em(B.size) + '</span><b>' + eur(TARGET * B.spread / 1e4) + '</b></li></ul>' +
-      '<p class="pf-help">Plus 3M Euribor on the same amount. Coupons are paid quarterly through your paying agent. Investors pay no fee.</p>';
-    return h + '<div class="pf-two"><div class="pf-tile"><h2>Timeline</h2>' + tl + '</div><div class="pf-panel"><div class="pf-tile"><h2>To do</h2>' + todo + '</div><div class="pf-tile"><h2>Costs</h2>' + costs + '</div></div></div>';
-  };
-
-  /* ---------- Documents ---------- */
-  function docRow(d) {
-    var x = st().docs[d[0]], s = ST[x.s], f = x.f, lab = x.s === 'missing' ? 'Upload' : 'Replace';
-    var line = f ? esc(f.name + ' · ' + f.size + ' · uploaded ' + f.date) : x.s === 'checked' ? 'Checked by the analysts' : x.s === 'review' ? 'Received. The analysts are checking it' : 'Not received yet';
-    return '<div class="pf-doc mc-doc"><span class="ico-badge" aria-hidden="true">' + icon(I.doc) + '</span><div><b>' + esc(d[1]) + '</b><span>' + esc(d[2]) + ' · ' + (d[3] ? 'Required' : 'Optional') + '</span><span class="mc-file">' + line + '</span></div>' +
-      '<p class="mc-act">' + chip(s[1], s[0]) + '<button type="button" class="btn btn--sm' + (x.s === 'missing' ? ' btn--primary' : '') + '" id="mc-up-' + d[0] + '" data-mc-up="' + d[0] + '" aria-label="' + esc(lab + ' ' + d[1]) + '">' + lab + '</button></p></div>';
-  }
-  function factRow(f, i) {
-    var m = st(), s = m.facts[i], n = esc(f[0]);
-    var h = '<div class="mc-fact"><div><b>' + n + '</b><span class="mc-val">' + esc(f[1]) + '</span><span class="pf-help">' + esc(f[2]) + '</span></div>';
-    if (s === 'ok') h += '<span class="pf-signed">' + icon(I.check) + 'Confirmed</span>';
-    else if (s === 'flag') h += '<div class="mc-wide">' + chip('st-pending', 'Flagged · the analysts check it') + '<p class="pf-help">You wrote: “' + esc(m.notes[i] || '') + '”</p></div>';
-    else if (ui.flag[i]) h += '<div class="mc-wide pf-field"><label for="mc-fl-' + i + '">What is wrong?</label><textarea class="mc-ta" id="mc-fl-' + i + '" maxlength="300" aria-describedby="mc-fl-' + i + '-err">' + esc(ui.drafts['f' + i] || '') + '</textarea><span class="pf-err" id="mc-fl-' + i + '-err" hidden>Say what is wrong first.</span>' +
-      '<div class="pf-row"><button type="button" class="btn btn--primary btn--sm" data-mc-send="' + i + '">Send</button><button type="button" class="btn btn--sm" data-mc-shut="' + i + '">Cancel</button></div></div>';
-    else h += '<div class="pf-row"><button type="button" class="btn btn--primary btn--sm" id="mc-ok-' + i + '" data-mc-ok="' + i + '" aria-label="Confirm ' + n + '">Confirm</button><button type="button" class="btn btn--sm" id="mc-flag-' + i + '" data-mc-flag="' + i + '" aria-label="Flag a correction to ' + n + '">Flag a correction</button></div>';
-    return h + '</div>';
-  }
-  V.views.midDocs = function () {
-    var m = st(), got = DOCS.filter(function (d) { return m.docs[d[0]].s !== 'missing'; }).length;
-    var h = head('Documents', 'What the analysts need for the fact file. Upload a file and they check it.') + '<p class="pf-help mc-demo">Demo: files stay in your browser. Only the file name, size and date are kept.</p>';
-    h += '<div class="pf-panel"><div class="pf-two"><div class="pf-tile"><h2>What the analysts need</h2><p class="pf-help">' + got + ' of ' + DOCS.length + ' received. Required items must be in before the book closes.</p><div>' + DOCS.map(docRow).join('') + '</div></div>';
-    h += '<div class="pf-tile"><h2>Other files</h2><div class="mc-drop" data-mc-drop="1"><span class="ico-badge" aria-hidden="true">' + icon(I.doc) + '</span><p>Drop files here, or choose them.</p><button type="button" class="btn btn--sm" id="mc-up-other" data-mc-up="other">Choose files</button></div>' +
-      (m.extra.length ? '<div>' + m.extra.map(function (f) { return '<div class="pf-doc mc-doc"><span class="ico-badge" aria-hidden="true">' + icon(I.doc) + '</span><div><b>' + esc(f.name) + '</b><span>' + esc(f.size + ' · uploaded ' + f.date) + '</span></div><p class="mc-act">' + chip('st-pending', 'In review') + '</p></div>'; }).join('') + '</div>'
-        : '<p class="pf-help">Anything else the analysts should see, such as a large customer contract or a property valuation.</p>') + '</div></div>';
-    h += '<div class="pf-tile"><h2 id="mc-facts-h" class="mc-h" tabindex="-1">Facts to confirm</h2><p class="pf-text">You confirm each fact in the fact file as CFO. If one is wrong, flag it and the analysts check it against the source.</p><div>' + B.facts.map(factRow).join('') + '</div></div></div>';
-    return h;
-  };
-
-  /* ---------- Investors ---------- */
-  function invRow(r, has, fin) {
-    var a = has ? alloc(r) : null, cell;
-    if (a === null) cell = '—';
-    else if (fin) cell = a ? em(a / M) : '€0';
-    else cell = '<span class="mc-step"><button type="button" class="mc-sb" id="mc-m-' + r.id + '" data-mc-minus="' + r.id + '" aria-label="' + esc('€100,000 less for ' + r.name) + '" aria-describedby="mc-v-' + r.id + '"' + (a <= 0 ? ' disabled' : '') + '>−</button>' +
-      '<output id="mc-v-' + r.id + '">' + (a ? em(a / M) : '€0') + '</output><button type="button" class="mc-sb" id="mc-p-' + r.id + '" data-mc-plus="' + r.id + '" aria-label="' + esc('€100,000 more for ' + r.name) + '" aria-describedby="mc-v-' + r.id + '"' + (a >= r.order ? ' disabled' : '') + '>+</button></span>';
-    return '<tr><td>' + esc(r.name) + '<span class="pf-sm">' + esc(r.type) + '</span></td><td>' + (isA(r) ? chip('st-anchor', 'Anchor') : chip('', 'Co-investor')) + '</td><td class="r num">' + em(r.order / M) + '</td><td class="mc-nw">' + (isA(r) ? 'Binding ticket' : 'Order') + '</td>' +
-      '<td class="r num">' + cell + '</td><td class="r num">' + (a === null ? '—' : Math.round(a / r.order * 1000) / 10 + '%') + '</td></tr>';
-  }
-  V.views.midInvestors = function () {
-    var m = st(), list = rows(), k = nums(list), fin = done(), has = fin || !!m.alloc, total = allocated(list), chg = changed(list);
-    var show = list.filter(function (r) { return m.filter === 'all' || r.role === m.filter; });
-    var h = head('Investors', 'Everyone who placed an order or gave a binding ticket. Every investor buys on the same terms. You see names and order sizes because the subscription terms say so.');
-    h += '<div class="pf-panel"><div class="pf-tile"><h2>The book</h2>' + bar(k) + '<p class="pf-help">' + pl(k.aN, 'anchor') + ' with binding tickets and ' + pl(k.cN, 'co-investor order') + '. ' + (fin ? 'The book is closed.' : 'Book closes in ' + B.days + ' working days.') + '</p></div>';
-    h += '<div class="pf-tile"><h2 id="mc-alloc-h" class="mc-h" tabindex="-1">Orders and allocation</h2><p class="pf-text">The rule, as written in the allocation principles: anchors in full. The ' + em((TARGET - k.a * M) / M) + ' co-investor tranche goes pro rata to orders, rounded down to €100,000 pieces; leftover pieces go to the largest remainders.</p>';
-    h += '<div class="pf-filters" role="group" aria-label="Show investors">' + [['all', 'All', list.length], ['anchor', 'Anchors', k.aN], ['co', 'Co-investors', k.cN]].map(function (f) {
-      return '<button type="button" class="pf-filter" id="mc-f-' + f[0] + '" data-mc-filter="' + f[0] + '" aria-pressed="' + (m.filter === f[0]) + '">' + f[1] + ' <b class="num">' + f[2] + '</b></button>';
-    }).join('') + '</div>';
-    h += '<div class="pf-scroll"><table class="pf-table mc-inv"><thead><tr><th scope="col">Investor</th><th scope="col">Role</th><th scope="col" class="r">Order</th><th scope="col">Status</th><th scope="col" class="r">Allocation</th><th scope="col" class="r">% of order</th></tr></thead><tbody>' +
-      show.map(function (r) { return invRow(r, has, fin); }).join('') + '</tbody></table></div>';
-    if (fin) {
-      h += '<p class="pf-signed mc-ok">' + icon(I.check) + 'Allocation confirmed' + (m.on ? ' on ' + esc(m.on) : '') + '. Vanilla recorded it and told every investor.</p>' +
-        (m.snapReason ? '<p class="pf-help">Reason on record: “' + esc(m.snapReason) + '”</p>' : '') +
-        (m.dropped ? '<p class="pf-help">Your demo order got no pieces and was removed from your portfolio.</p>' : '') +
-        '<div><button type="button" class="pf-link" id="mc-reset" data-mc-reset="1">Reset the demo allocation</button></div>';
-    } else {
-      var off = has && total !== TARGET;
-      h += '<div class="mc-sumline"><p class="mc-total' + (off ? ' mc-bad' : '') + '">Allocated <b>' + (total ? em(total / M) : '€0') + '</b> of ' + em(B.size) + '</p><span class="pf-help">' +
-        (!has ? 'Start with the proposal. You can then change any row in €100,000 pieces.' : off ? (total < TARGET ? eur(TARGET - total) + ' still to allocate.' : eur(total - TARGET) + ' too much.') + ' You can confirm at exactly ' + em(B.size) + '.' : 'Change any row with − and +.') + '</span></div>';
-      if (chg) h += '<div class="pf-field"><label for="mc-reason">Reason for the changes</label><textarea class="mc-ta" id="mc-reason" maxlength="400" aria-describedby="mc-reason-help mc-reason-err">' + esc(m.reason) + '</textarea>' +
-        '<span class="pf-help" id="mc-reason-help">Kept on record. MiFID II requires the arranger to record every allocation decision.</span><span class="pf-err" id="mc-reason-err" hidden>Write a short reason first.</span></div>';
-      h += '<div class="pf-row">' + (!has || chg ? '<button type="button" class="btn btn--sm' + (has ? '' : ' btn--primary') + '" id="mc-propose" data-mc-propose="1">' + (has ? 'Back to the proposal' : 'Propose allocation') + '</button>' : '') +
-        '<button type="button" class="btn btn--gold" id="mc-confirm" data-mc-alloc="1"' + (has && !off ? '' : ' disabled') + '>Confirm allocation</button></div>';
-    }
-    return h + '<p class="pf-help">In the live process this step opens when the book closes; the demo lets you try it now.</p></div></div>';
-  };
-  function confirmDlg() {
-    var list = rows(), full = [], part = [], none = [], chg = changed(list);
-    list.forEach(function (r) { var a = alloc(r); (a >= r.order ? full : a > 0 ? part : none).push(r); });
-    var R = [['Allocated', em(allocated(list) / M) + ' of ' + em(B.size)], ['In full', pl(full.length, 'investor')], ['Scaled back', pl(part.length, 'investor')],
-      ['Nothing', none.length ? none.map(function (r) { return r.name; }).join(', ') : 'No investor']];
-    if (chg) R.push(['Reason for the changes', st().reason.trim()]);
-    V.dlg.innerHTML = '<div class="pf-dlg-in"><div class="pf-dlg-top"><span class="pf-eyebrow">' + esc(B.name) + '</span><button type="button" class="pf-x" data-close aria-label="Close">' + icon(I.x, '') + '</button></div>' +
-      '<h2 id="pf-dlg-h" class="mc-h" tabindex="-1">Confirm the allocation</h2><dl class="pf-sum">' + R.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      '<p class="pf-help">Vanilla records the allocation' + (chg ? ' and your reason' : '') + ', then tells every investor what they receive. At settlement the money goes from the investors straight to your paying agent.</p>' +
-      '<div class="pf-dlg-foot"><button type="button" class="btn btn--sm" data-close>Back</button><button type="button" class="btn btn--gold" data-mc-final="1">Confirm allocation' + icon(I.arrow) + '</button></div></div>';
-    if (!V.dlg.open) V.dlg.showModal();
-    V.dlg.querySelector('h2').focus();
-  }
-
-  /* ---------- Q&A ---------- */
-  V.views.midQA = function () {
-    var m = st(), open = openQ(), mineA = m.answers.map(function (a) { return a[0]; });
-    var h = head('Q&amp;A', 'Questions from investors arrive through Vanilla, without the asker’s name.');
-    h += '<div class="pf-two"><div class="pf-tile"><h2>Open questions</h2>' + (open.length ? '<div>' + open.map(function (q, i) {
-      var id = 'mc-a-' + i;
-      return '<div class="pf-qa"><b>' + esc(q) + '</b>' + chip('st-pending', 'Waiting for your answer') + '<div class="pf-field"><label for="' + id + '">Your answer</label><textarea class="mc-ta" id="' + id + '" data-mc-draft="' + i + '" maxlength="600" aria-describedby="' + id + '-err">' + esc(ui.drafts[q] || '') + '</textarea><span class="pf-err" id="' + id + '-err" hidden>Write your answer first.</span></div>' +
-        '<div><button type="button" class="btn btn--primary btn--sm" data-mc-pub="' + i + '">Publish answer</button></div></div>';
-    }).join('') + '</div>' : '<p class="pf-help">No open questions. New ones appear here.</p>') +
-      '<p class="pf-help">Answers go to every investor at the same time. During the offer you do not message investors one by one.</p></div>';
-    h += '<div class="pf-tile"><h2 id="mc-ans-h" class="mc-h" tabindex="-1">Answered</h2><div>' + (B.qa.length ? B.qa.map(function (q) {
-      return '<div class="pf-qa"><b>' + esc(q[0]) + '</b><p>' + esc(q[1]) + '</p>' + (mineA.indexOf(q[0]) > -1 ? chip('st-held', 'Published by you') : '') + '</div>';
-    }).join('') : '<p class="pf-help">No answers yet.</p>') + '</div></div></div>';
-    return h;
-  };
-
-  /* ---------- uploads: one hidden file input for every row, plus the drop zone ---------- */
-  var fileIn = document.createElement('input');
-  fileIn.type = 'file'; fileIn.className = 'pf-vh'; fileIn.tabIndex = -1; fileIn.setAttribute('aria-hidden', 'true');
-  V.app.appendChild(fileIn);
-  function record(id, files) {
-    var m = st(), d = today(), other = !m.docs[id];
-    if (other) for (var i = 0; i < files.length; i++) m.extra.push({ name: files[i].name, size: kb(files[i].size), date: d });
-    else m.docs[id] = { s: 'review', f: { name: files[0].name, size: kb(files[0].size), date: d } };
-    commit(other ? 'mc-up-other' : 'mc-up-' + id);
-    V.toast(files.length > 1 ? files.length + ' files uploaded. The analysts check them.' : 'Uploaded. The analysts check it.');
-  }
-  fileIn.addEventListener('change', function () { if (fileIn.files && fileIn.files.length) record(ui.up || 'other', fileIn.files); fileIn.value = ''; });
-  function zone(e) { return e.target && e.target.closest ? e.target.closest('[data-mc-drop]') : null; }
-  V.app.addEventListener('dragover', function (e) { var z = zone(e); if (!z) return; e.preventDefault(); z.classList.add('mc-over'); });
-  V.app.addEventListener('dragleave', function (e) { var z = zone(e); if (z && !z.contains(e.relatedTarget)) z.classList.remove('mc-over'); });
-  V.app.addEventListener('drop', function (e) { var z = zone(e); if (!z) return; e.preventDefault(); z.classList.remove('mc-over'); var f = e.dataTransfer && e.dataTransfer.files; if (f && f.length) record('other', f); });
-
-  /* ---------- typing keeps drafts and clears errors without a redraw ---------- */
-  V.app.addEventListener('input', function (e) {
-    var t = e.target; if (t.tagName !== 'TEXTAREA' || t.id.indexOf('mc-') !== 0) return;
-    if (t.hasAttribute('aria-invalid')) { t.removeAttribute('aria-invalid'); var er = document.getElementById(t.id + '-err'); if (er) er.hidden = true; }
-    if (t.id === 'mc-reason') { st().reason = t.value; V.save(); }
-    else if (t.id.indexOf('mc-fl-') === 0) ui.drafts['f' + t.id.slice(6)] = t.value;
-    else if (t.hasAttribute('data-mc-draft')) { var q = openQ()[+t.getAttribute('data-mc-draft')]; if (q) ui.drafts[q] = t.value; }
-  });
-  function fieldErr(id) { var f = document.getElementById(id); if (!f) return; f.setAttribute('aria-invalid', 'true'); document.getElementById(id + '-err').hidden = false; f.focus(); }
-
-  /* ---------- clicks ---------- */
-  V.app.addEventListener('click', function (e) {
-    var t = e.target.closest('button'); if (!t || !V.main.contains(t)) return;
-    var d = t.dataset, m = st(), i, v, list;
-    if (d.mcUp) { ui.up = d.mcUp; fileIn.multiple = d.mcUp === 'other'; fileIn.click(); return; }
-    if (d.mcOk) { m.facts[d.mcOk] = 'ok'; commit(nextFact(), 'mc-facts-h'); V.toast('Confirmed. The fact stays signed.'); return; }
-    if (d.mcFlag) { ui.flag[d.mcFlag] = true; commit('mc-fl-' + d.mcFlag); return; }
-    if (d.mcShut) { delete ui.flag[d.mcShut]; commit('mc-flag-' + d.mcShut); return; }
-    if (d.mcSend) {
-      i = d.mcSend; v = (document.getElementById('mc-fl-' + i) || {}).value || '';
-      if (!v.trim()) { fieldErr('mc-fl-' + i); return; }
-      m.facts[i] = 'flag'; m.notes[i] = v.trim(); delete ui.flag[i]; delete ui.drafts['f' + i];
-      commit(nextFact(), 'mc-facts-h'); V.toast('Sent. The analysts check it against the source.'); return;
-    }
-    if (d.mcFilter) { m.filter = d.mcFilter; commit('mc-f-' + d.mcFilter); return; }
-    if (d.mcPropose) { m.alloc = propose(rows()); m.reason = ''; commit('mc-confirm', 'mc-alloc-h'); V.toast('Allocation proposed by the rule. Change any row if you need to.'); return; }
-    if (d.mcMinus || d.mcPlus) {
-      var id = d.mcMinus || d.mcPlus, r = rows().filter(function (x) { return x.id === id; })[0];
-      if (!r || !m.alloc) return;
-      m.alloc[id] = Math.max(0, Math.min(r.order, alloc(r) + (d.mcPlus ? PIECE : -PIECE)));
-      commit(t.id, (d.mcPlus ? 'mc-m-' : 'mc-p-') + id); return;
-    }
-    if (d.mcAlloc) {
-      list = rows(); if (allocated(list) !== TARGET) return;
-      if (changed(list) && !m.reason.trim()) { fieldErr('mc-reason'); return; }
-      confirmDlg(); return;
-    }
-    if (d.mcReset) {
-      (m.snap || []).forEach(function (r) {
-        if (!r.oid) return;
-        var o = V.S.orders.filter(function (x) { return x.id === r.oid; })[0];
-        if (o) { o.amount = r.order; o.status = 'pending'; } else V.S.orders.push({ id: r.oid, bond: 'vandijk', amount: r.order, status: 'pending', role: 'co' });
-      });
-      m.allocConfirmed = false; m.snap = null; m.alloc = null; m.reason = ''; m.snapReason = ''; m.dropped = false; m.on = '';
-      commit('mc-propose', 'mc-alloc-h'); V.toast('Demo allocation reset. The book is open again.'); return;
-    }
-    if (d.mcPub) {
-      i = +d.mcPub; var ns = openSeeds().length, q = openQ()[i], ta = document.getElementById('mc-a-' + i), a = ta ? ta.value.trim() : '';
-      if (!q) return;
-      if (!a) { fieldErr('mc-a-' + i); return; }
-      if (i >= ns && V.S.questions.vandijk) V.S.questions.vandijk.splice(i - ns, 1);
-      m.answers.push([q, a]); B.qa.push([q, a]); delete ui.drafts[q];
-      commit('mc-a-' + i, 'mc-a-' + (i - 1), 'mc-ans-h'); V.toast('Answer published. Every investor sees it now.');
-    }
-  });
-
-  /* ---------- the confirm dialog: record the allocation, update the viewer's own orders ---------- */
-  V.dlg.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('[data-mc-final]')) return;
-    var m = st(), list = rows(), chg = changed(list);
-    m.snap = list.map(function (r) { return { id: r.id, oid: r.oid, name: r.name, type: r.type, role: r.role, order: r.order, alloc: alloc(r) }; });
-    m.snapReason = chg ? m.reason.trim() : ''; m.allocConfirmed = true; m.on = today(); m.dropped = false;
-    m.snap.forEach(function (r) {
-      if (!r.oid) return;
-      for (var j = V.S.orders.length - 1; j >= 0; j--) {
-        var o = V.S.orders[j]; if (o.id !== r.oid) continue;
-        if (r.alloc > 0) { o.amount = r.alloc; o.status = 'allocated'; } else { V.S.orders.splice(j, 1); m.dropped = true; }
-      }
-    });
-    V.dlg.close(); commit('mc-alloc-h');
-    V.toast('Allocation confirmed. Vanilla records it and tells every investor.' + (m.dropped ? ' Your demo order got no pieces and is removed.' : ''));
-  });
 })();
 </script>
 </body>
